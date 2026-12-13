@@ -205,6 +205,7 @@ section {
 .arrow {
   color: #c18bff;
   font-size: 20px;
+  transition: .3s;
 }
 
 .album-details[open] .arrow {
@@ -242,6 +243,31 @@ section {
   margin-right: 6px;
 }
 
+/* BOTÃO SPOTIFY */
+
+.spotify-button {
+  display: block;
+  width: fit-content;
+  max-width: 90%;
+  margin: 25px auto;
+  padding: 14px 25px;
+  background: #1DB954;
+  color: #07190d;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2px;
+  border-radius: 30px;
+  text-align: center;
+  transition: .3s;
+}
+
+.spotify-button:hover {
+  background: #1ed760;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #1DB95466;
+}
+
 footer {
   text-align: center;
   padding: 35px 15px;
@@ -263,6 +289,7 @@ footer strong {
     width: 72px;
     height: 72px;
   }
+
   .album-info h3 {
     font-size: 12px;
   }
@@ -516,9 +543,7 @@ footer strong {
 <body>
 
 <div class="menu-container">
-  <button class="menu-button" onclick="toggleMenu()">
-    ⋮
-  </button>
+  <button class="menu-button" onclick="toggleMenu()">⋮</button>
 
   <div class="menu-dropdown" id="menuDropdown">
     <a href="#inicio">Início</a>
@@ -529,8 +554,7 @@ footer strong {
   </div>
 </div>
 
-<header class="banner">
-</header>
+<header class="banner"></header>
 
 <nav>
   <a href="#inicio">Início</a>
@@ -576,7 +600,7 @@ footer strong {
 <section id="discografia">
   <h2 class="section-title">DISCOGRAFIA</h2>
   <p class="intro">
-    Oito álbuns. Diferentes épocas.
+    Nove projetos. Diferentes épocas.
     Uma história musical extraordinária.
     Selecione um álbum para explorar suas faixas
     e interpretações.
@@ -771,6 +795,37 @@ songs:[
 
 ];
 
+/* LINKS DO SPOTIFY */
+
+const spotifyLinks = {
+  "Sounding the Seventh Trumpet":
+    "https://open.spotify.com/album/6Nl5vgAoH5GSd6ELgj1lrd",
+
+  "Waking the Fallen":
+    "https://open.spotify.com/album/4A6vIZBEKEAGoBsaWAZ0ck",
+
+  "City of Evil":
+    "https://open.spotify.com/album/55tK4Ab7XHTOKkw0xDz3AA",
+
+  "Avenged Sevenfold":
+    "https://open.spotify.com/album/4c7feTGejaAYDyEJuhL0BR",
+
+  "Nightmare":
+    "https://open.spotify.com/album/7vfuTRXIAYJz5Uc8SddnTr",
+
+  "Hail to the King":
+    "https://open.spotify.com/album/0ks45m1bsP2JsZpM5D2FFA",
+
+  "The Stage":
+    "https://open.spotify.com/album/0vINJeraREv5ySgWs57Dko",
+
+  "Life Is But a Dream...":
+    "https://open.spotify.com/album/50YNY0xy9uJ0U9eFQBdLJa",
+
+  "STATICA":
+    "https://open.spotify.com/search/Avenged%20Sevenfold%20STATICA"
+};
+
 const container = document.getElementById("album-list");
 
 albums.forEach((album) => {
@@ -785,6 +840,7 @@ albums.forEach((album) => {
   cover.src = album.cover;
   cover.alt = "Capa de " + album.name;
   cover.loading = "lazy";
+
   cover.onerror = function() {
     this.style.display = "none";
   };
@@ -815,6 +871,7 @@ albums.forEach((album) => {
   const description = document.createElement("p");
   description.className = "album-description";
   description.textContent = album.description;
+
   details.appendChild(description);
 
   album.songs.forEach((song, index) => {
@@ -823,6 +880,7 @@ albums.forEach((album) => {
     item.className = "song";
 
     const songTitle = document.createElement("h4");
+
     songTitle.innerHTML =
       '<span class="song-number">' +
       String(index + 1).padStart(2, "0") +
@@ -841,6 +899,21 @@ albums.forEach((album) => {
     details.appendChild(item);
   });
 
+  /* CRIA O BOTÃO DO SPOTIFY */
+
+  const spotifyButton = document.createElement("a");
+
+  spotifyButton.className = "spotify-button";
+  spotifyButton.textContent = "♫ OUVIR NO SPOTIFY";
+
+  spotifyButton.href = spotifyLinks[album.name] ||
+    "https://open.spotify.com/search/Avenged%20Sevenfold";
+
+  spotifyButton.target = "_blank";
+  spotifyButton.rel = "noopener noreferrer";
+
+  details.appendChild(spotifyButton);
+
   container.appendChild(details);
 });
 
@@ -848,21 +921,23 @@ albums.forEach((album) => {
 
 <section id="membros" class="members-section">
   <h2>THE MEMBERS</h2>
+
   <p class="members-subtitle">
     AVENGED SEVENFOLD — LINEUP 2026
   </p>
 
   <div class="members-grid">
 
-    <!-- M. SHADOWS -->
     <article class="member-card">
       <a href="mshadows.html">
         <img src="mshadows.jpg" alt="M. Shadows">
       </a>
+
       <div class="member-info">
         <h3>M. SHADOWS</h3>
         <p>Matthew Sanders</p>
         <span>VOCALS</span>
+
         <details>
           <summary>CONHECER</summary>
           <p>Vocalista principal e um dos fundadores da banda. Sua voz é uma das marcas mais reconhecíveis do A7X.</p>
@@ -870,15 +945,16 @@ albums.forEach((album) => {
       </div>
     </article>
 
-    <!-- SYNYSTER GATES -->
     <article class="member-card">
       <a href="synyster.html">
         <img src="synyster.jpg" alt="Synyster Gates">
       </a>
+
       <div class="member-info">
         <h3>SYNYSTER GATES</h3>
         <p>Brian Haner Jr.</p>
         <span>LEAD GUITAR</span>
+
         <details>
           <summary>CONHECER</summary>
           <p>Guitarrista solo conhecido por seus solos, técnicas e composições.</p>
@@ -886,15 +962,16 @@ albums.forEach((album) => {
       </div>
     </article>
 
-    <!-- ZACKY VENGEANCE -->
     <article class="member-card">
       <a href="zacky.html">
         <img src="zacky.jpg" alt="Zacky Vengeance">
       </a>
+
       <div class="member-info">
         <h3>ZACKY VENGEANCE</h3>
         <p>Zachary Baker</p>
         <span>RHYTHM GUITAR</span>
+
         <details>
           <summary>CONHECER</summary>
           <p>Guitarrista base e integrante fundador, responsável por grande parte das bases de guitarra da banda.</p>
@@ -902,15 +979,16 @@ albums.forEach((album) => {
       </div>
     </article>
 
-    <!-- JOHNNY CHRIST -->
     <article class="member-card">
       <a href="johnny.html">
         <img src="johnny.jpg" alt="Johnny Christ">
       </a>
+
       <div class="member-info">
         <h3>JOHNNY CHRIST</h3>
         <p>Jonathan Seward</p>
         <span>BASS</span>
+
         <details>
           <summary>CONHECER</summary>
           <p>Baixista do Avenged Sevenfold desde 2002, contribuindo para a identidade rítmica do grupo.</p>
@@ -918,15 +996,16 @@ albums.forEach((album) => {
       </div>
     </article>
 
-    <!-- BROOKS WACKERMAN -->
     <article class="member-card">
       <a href="brooks.html">
         <img src="brooks.jpg" alt="Brooks Wackerman">
       </a>
+
       <div class="member-info">
         <h3>BROOKS WACKERMAN</h3>
         <p>Brooks Wackerman</p>
         <span>DRUMS</span>
+
         <details>
           <summary>CONHECER</summary>
           <p>Baterista que entrou na banda em 2015 e trouxe sua experiência e técnica à formação.</p>
@@ -940,6 +1019,7 @@ albums.forEach((album) => {
 <section id="ex-membros" class="former-section">
 
   <h2>FORMER MEMBERS</h2>
+
   <p class="former-subtitle">
     THE LEGACY — AVENGED SEVENFOLD
   </p>
@@ -947,14 +1027,16 @@ albums.forEach((album) => {
   <div class="members-grid">
 
     <article class="member-card">
-  <a href="therev.html">
-    <img src="therev.jpg" alt="The Rev">
-  </a>
+      <a href="therev.html">
+        <img src="therev.jpg" alt="The Rev">
+      </a>
+
       <div class="member-info">
         <h3>THE REV</h3>
         <p>James Owen Sullivan</p>
         <span>DRUMS • VOCALS • PIANO</span>
         <p>1999 – 2009</p>
+
         <details>
           <summary>CONHECER</summary>
           <p>Membro fundador e baterista original do Avenged Sevenfold. Também contribuiu com vocais, piano e composição. Sua presença marcou profundamente a história da banda.</p>
@@ -964,11 +1046,13 @@ albums.forEach((album) => {
 
     <article class="member-card">
       <img src="arin.jpg" alt="Arin Ilejay">
+
       <div class="member-info">
         <h3>ARIN ILEJAY</h3>
         <p>Richard Arin Ilejay</p>
         <span>DRUMS</span>
         <p>2013 – 2015</p>
+
         <details>
           <summary>CONHECER</summary>
           <p>Baterista que participou da fase de Hail to the King e integrou oficialmente a banda entre 2013 e 2015.</p>
@@ -978,11 +1062,13 @@ albums.forEach((album) => {
 
     <article class="member-card">
       <img src="mattwendt.jpg" alt="Matt Wendt">
+
       <div class="member-info">
         <h3>MATT WENDT</h3>
         <p>Matt Wendt</p>
         <span>BASS</span>
         <p>1999 – 2000</p>
+
         <details>
           <summary>CONHECER</summary>
           <p>Baixista da formação inicial do Avenged Sevenfold.</p>
@@ -992,11 +1078,13 @@ albums.forEach((album) => {
 
     <article class="member-card">
       <img src="justinsane.jpg" alt="Justin Sane">
+
       <div class="member-info">
         <h3>JUSTIN SANE</h3>
         <p>Justin Meacham</p>
         <span>BASS • PIANO</span>
         <p>2000 – 2001</p>
+
         <details>
           <summary>CONHECER</summary>
           <p>Baixista que integrou a banda durante seus primeiros anos.</p>
@@ -1006,11 +1094,13 @@ albums.forEach((album) => {
 
     <article class="member-card">
       <img src="dameon.jpg" alt="Dameon Ash">
+
       <div class="member-info">
         <h3>DAMEON ASH</h3>
         <p>Frank Melcom</p>
         <span>BASS</span>
         <p>2001 – 2002</p>
+
         <details>
           <summary>CONHECER</summary>
           <p>Baixista que fez parte da formação inicial da banda.</p>
