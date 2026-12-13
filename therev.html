@@ -1,0 +1,866 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090810">
+
+<title>THE REV | AVENGED SEVENFOLD</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #090810;
+  color: #eee8f4;
+  font-family: 'Inter', sans-serif;
+}
+
+header {
+  min-height: 390px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  overflow: hidden;
+  background:
+    linear-gradient(#09081099,#090810e8),
+    url("therev.jpg") center 30% / cover no-repeat;
+  border-bottom: 1px solid #70438c;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 10%, #09081099 100%);
+}
+
+header > * {
+  position: relative;
+  z-index: 1;
+}
+
+header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(38px, 8vw, 76px);
+  letter-spacing: 8px;
+  color: #ead7ff;
+  text-shadow: 0 0 30px #a45bdf;
+}
+
+header p {
+  margin-top: 15px;
+  letter-spacing: 5px;
+  color: #c69ae8;
+  font-size: 12px;
+}
+
+header small {
+  margin-top: 25px;
+  letter-spacing: 4px;
+  color: #c7b3d9;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 17px 10px;
+  background: #11101a;
+  border-bottom: 1px solid #392746;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: #d6c4e6;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+nav a:hover {
+  color: #c58aff;
+}
+
+section {
+  padding: 65px 7%;
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  color: #d4a7ff;
+  font-size: clamp(23px, 5vw, 34px);
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.section-text {
+  color: #c2b8ce;
+  line-height: 1.95;
+  font-size: 14px;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 35px;
+  align-items: center;
+}
+
+.intro-image {
+  width: 100%;
+  max-height: 430px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #68427e;
+  box-shadow: 0 0 30px #8c42b533;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.info-card {
+  padding: 23px;
+  background: #15111e;
+  border: 1px solid #513565;
+  border-radius: 9px;
+}
+
+.info-card h3 {
+  color: #d6adff;
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.info-card p {
+  color: #bdb2c9;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.quote-section {
+  text-align: center;
+  padding: 75px 10%;
+  background:
+    radial-gradient(ellipse at center,#48245e,#100b18 70%);
+  border-top: 1px solid #70438c;
+  border-bottom: 1px solid #70438c;
+}
+
+.quote-section h2 {
+  font-family: 'Cinzel', serif;
+  color: #e1c3ff;
+  font-size: 26px;
+}
+
+.quote-section p {
+  margin-top: 17px;
+  color: #c7b5d8;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.timeline {
+  border-left: 2px solid #8b52b4;
+  margin-left: 10px;
+  padding-left: 25px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 5px;
+  width: 13px;
+  height: 13px;
+  background: #c58aff;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #c58aff;
+}
+
+.timeline-item h3 {
+  font-family: 'Cinzel', serif;
+  color: #d5a9ff;
+  margin-bottom: 8px;
+}
+
+.timeline-item p {
+  color: #bdb3c9;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.gear-card {
+  background: #15111e;
+  border: 1px solid #55346c;
+  border-radius: 10px;
+  padding: 25px;
+  transition: .3s;
+}
+
+.gear-card:hover {
+  transform: translateY(-5px);
+  border-color: #c58aff;
+  box-shadow: 0 0 20px #a34bd833;
+}
+
+.gear-card h3 {
+  color: #dfbbff;
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.gear-card p {
+  color: #bdb3c9;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.song-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 14px;
+}
+
+.song-card {
+  padding: 20px;
+  background: #15111e;
+  border: 1px solid #493054;
+  border-radius: 8px;
+}
+
+.song-card h3 {
+  font-family: 'Cinzel', serif;
+  color: #d7b0ff;
+  font-size: 15px;
+  margin-bottom: 9px;
+}
+
+.song-card p {
+  color: #bdb3c9;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.album-banner {
+  margin-top: 25px;
+  padding: 30px;
+  background: linear-gradient(120deg,#281633,#120e1a);
+  border: 1px solid #69417e;
+  border-radius: 10px;
+}
+
+.album-banner h3 {
+  font-family: 'Cinzel', serif;
+  color: #dfbdff;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.album-banner p {
+  color: #c2b6d0;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.curiosity-list {
+  display: grid;
+  gap: 14px;
+}
+
+.curiosity {
+  padding: 20px;
+  background: #15111e;
+  border-left: 3px solid #a96bd2;
+  color: #c5bbd0;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.sources a {
+  color: #d2a5ff;
+  text-decoration: none;
+}
+
+.sources a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  padding: 40px 20px;
+  text-align: center;
+  background: #08070d;
+  border-top: 1px solid #70438c;
+  color: #94889f;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer strong {
+  font-family: 'Cinzel', serif;
+  color: #d2a5ff;
+  letter-spacing: 3px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 22px;
+  color: #e2c7ff;
+  text-decoration: none;
+  border: 1px solid #8952ae;
+  border-radius: 5px;
+  letter-spacing: 2px;
+  font-size: 11px;
+  transition: .3s;
+}
+
+.back-link:hover {
+  background: #48245e;
+}
+
+@media(max-width:600px) {
+  header {
+    min-height: 320px;
+  }
+
+  header h1 {
+    letter-spacing: 4px;
+  }
+
+  section {
+    padding: 48px 6%;
+  }
+
+  nav {
+    gap: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>THE REV</h1>
+  <p>JAMES OWEN SULLIVAN</p>
+  <small>1981 — 2009 • FOREVER REMEMBERED</small>
+</header>
+
+<nav>
+  <a href="#biografia">Biografia</a>
+  <a href="#historia">História</a>
+  <a href="#bateria">Bateria</a>
+  <a href="#composicoes">Composições</a>
+  <a href="#legado">Legado</a>
+</nav>
+
+<section id="biografia">
+
+  <h2 class="section-title">JAMES OWEN SULLIVAN</h2>
+
+  <div class="intro-grid">
+
+    <div>
+      <p class="section-text">
+        James Owen Sullivan, conhecido mundialmente como
+        The Rev, foi baterista, compositor, cantor e
+        multi-instrumentista americano.
+
+        Nascido em 9 de fevereiro de 1981, na Califórnia,
+        ficou conhecido principalmente por seu trabalho
+        no Avenged Sevenfold, banda da qual foi um dos
+        membros fundadores.
+
+        Sua personalidade musical era marcada pela
+        criatividade, energia, experimentação e capacidade
+        de combinar diferentes estilos dentro do heavy metal.
+
+        Além da bateria, Jimmy também tocava piano,
+        guitarra e contribuía com vocais e composições.
+      </p>
+
+      <div class="info-grid">
+
+        <div class="info-card">
+          <h3>Nome completo</h3>
+          <p>James Owen Sullivan</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Apelido</h3>
+          <p>The Rev</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Nascimento</h3>
+          <p>9 de fevereiro de 1981</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Instrumentos</h3>
+          <p>Bateria, piano, guitarra e vocais</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div>
+      <img class="intro-image"
+           src="therev.jpg"
+           alt="James The Rev Sullivan">
+    </div>
+
+  </div>
+</section>
+
+<div class="quote-section">
+  <h2>THE MUSIC NEVER FADES</h2>
+  <p>
+    Mais do que um baterista, The Rev foi uma das
+    mentes criativas que ajudaram a construir a
+    identidade musical do Avenged Sevenfold.
+  </p>
+</div>
+
+<section id="historia">
+
+  <h2 class="section-title">A HISTÓRIA DE THE REV</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <h3>1981 — O nascimento</h3>
+      <p>
+        James Owen Sullivan nasceu em 9 de fevereiro
+        de 1981, na Califórnia, Estados Unidos.
+        Desde jovem demonstrava interesse pela música.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Infância — O início na música</h3>
+      <p>
+        Jimmy começou a estudar bateria ainda jovem.
+        Desenvolveu interesse por diferentes estilos,
+        incluindo rock, metal e música experimental.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>1999 — Fundação do Avenged Sevenfold</h3>
+      <p>
+        The Rev participou da criação do Avenged Sevenfold
+        ao lado de M. Shadows, Zacky Vengeance e Matt Wendt.
+        A banda começou a desenvolver sua própria identidade.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>2001 — Sounding the Seventh Trumpet</h3>
+      <p>
+        O primeiro álbum de estúdio da banda apresentou
+        The Rev como uma peça fundamental de sua formação.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>2003 — Waking the Fallen</h3>
+      <p>
+        O segundo álbum consolidou a presença do grupo
+        na cena metalcore e apresentou uma evolução
+        na composição e na execução musical.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>2005 — City of Evil</h3>
+      <p>
+        A banda expandiu sua sonoridade, explorando
+        guitarras melódicas, arranjos complexos e
+        composições mais elaboradas.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>2007 — Avenged Sevenfold</h3>
+      <p>
+        No álbum autointitulado, The Rev teve grande
+        participação criativa, contribuindo para
+        composições que exploravam estilos diferentes.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>2009 — Uma despedida</h3>
+      <p>
+        Jimmy faleceu em 28 de dezembro de 2009.
+        Sua contribuição artística continuou presente
+        na história e na música da banda.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>2010 — Nightmare</h3>
+      <p>
+        O álbum foi lançado em homenagem a Jimmy.
+        Algumas gravações vocais e ideias musicais
+        deixadas por ele foram preservadas no trabalho.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="bateria">
+
+  <h2 class="section-title">DRUMS & EQUIPMENT</h2>
+
+  <p class="section-text">
+    The Rev desenvolveu uma abordagem muito particular
+    para a bateria. Sua execução combinava velocidade,
+    mudanças rítmicas, criatividade e preenchimentos
+    que se tornaram parte da identidade do Avenged Sevenfold.
+  </p>
+
+  <div class="gear-grid" style="margin-top:30px;">
+
+    <div class="gear-card">
+      <h3>DRUM WORKSHOP</h3>
+      <p>
+        A DW esteve entre as marcas de bateria e
+        ferragens utilizadas por The Rev.
+        Seus kits eram adaptados às necessidades
+        de cada gravação e apresentação.
+      </p>
+    </div>
+
+    <div class="gear-card">
+      <h3>SABIAN</h3>
+      <p>
+        Os pratos Sabian fizeram parte de seu
+        equipamento, especialmente em apresentações
+        ao vivo.
+      </p>
+    </div>
+
+    <div class="gear-card">
+      <h3>ZILDJIAN</h3>
+      <p>
+        Pratos Zildjian também foram utilizados
+        em contextos de gravação, contribuindo
+        para diferentes texturas sonoras.
+      </p>
+    </div>
+
+    <div class="gear-card">
+      <h3>PRO-MARK</h3>
+      <p>
+        The Rev também utilizou baquetas Pro-Mark,
+        marca conhecida por seus acessórios
+        para bateristas.
+      </p>
+    </div>
+
+    <div class="gear-card">
+      <h3>DOUBLE BASS</h3>
+      <p>
+        O uso de bumbo duplo era uma característica
+        importante de sua execução, especialmente
+        em passagens rápidas e intensas.
+      </p>
+    </div>
+
+    <div class="gear-card">
+      <h3>VARIAÇÃO DE TIMBRES</h3>
+      <p>
+        Jimmy se preocupava com a sonoridade de cada
+        música e experimentava diferentes configurações
+        para encontrar o som adequado.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="estilo">
+
+  <h2 class="section-title">ESTILO MUSICAL</h2>
+
+  <p class="section-text">
+    O estilo de The Rev não se limitava à velocidade.
+    Sua identidade estava na maneira como transformava
+    a bateria em parte da composição, criando linhas
+    rítmicas que dialogavam com as guitarras e os vocais.
+
+    Ele também incorporava influências de músicos
+    e compositores de diferentes gêneros, indo além
+    do metal tradicional.
+  </p>
+
+  <div class="info-grid">
+
+    <div class="info-card">
+      <h3>CRIATIVIDADE</h3>
+      <p>
+        Preenchimentos originais e soluções rítmicas
+        que ajudavam a diferenciar as músicas.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>DINÂMICA</h3>
+      <p>
+        Alternância entre momentos intensos,
+        passagens melódicas e mudanças de ritmo.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>EXPERIMENTAÇÃO</h3>
+      <p>
+        Interesse por sonoridades e arranjos
+        que ultrapassavam os limites de um único gênero.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="composicoes">
+
+  <h2 class="section-title">SONGWRITING & VOCALS</h2>
+
+  <p class="section-text">
+    The Rev também foi uma figura importante na
+    composição do Avenged Sevenfold. Sua criatividade
+    ajudou a ampliar a sonoridade da banda, incluindo
+    ideias que misturavam metal, elementos orquestrais,
+    melodias e experimentação.
+
+    Além de escrever e contribuir para músicas,
+    Jimmy também participava dos vocais e utilizava
+    sua experiência com outros instrumentos
+    no processo de composição.
+  </p>
+
+  <div class="song-list" style="margin-top:30px;">
+
+    <div class="song-card">
+      <h3>A Little Piece of Heaven</h3>
+      <p>
+        Uma das composições mais experimentais
+        associadas a The Rev, com arranjos
+        orquestrais e uma narrativa teatral.
+      </p>
+    </div>
+
+    <div class="song-card">
+      <h3>Afterlife</h3>
+      <p>
+        Uma música marcante do álbum de 2007,
+        com participação criativa importante
+        de Jimmy.
+      </p>
+    </div>
+
+    <div class="song-card">
+      <h3>Almost Easy</h3>
+      <p>
+        Uma composição que combina riffs marcantes,
+        mudanças rítmicas e um refrão memorável.
+      </p>
+    </div>
+
+    <div class="song-card">
+      <h3>Fiction</h3>
+      <p>
+        Uma faixa especialmente significativa,
+        ligada às últimas contribuições musicais
+        de Jimmy para a banda.
+      </p>
+    </div>
+
+    <div class="song-card">
+      <h3>Brompton Cocktail</h3>
+      <p>
+        Uma composição do álbum autointitulado
+        que apresenta uma atmosfera musical
+        e temática particular.
+      </p>
+    </div>
+
+    <div class="song-card">
+      <h3>Save Me</h3>
+      <p>
+        Uma longa composição de Nightmare,
+        que preserva ideias musicais desenvolvidas
+        durante o processo de criação do álbum.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="album-banner">
+    <h3>NIGHTMARE — 2010</h3>
+    <p>
+      O álbum Nightmare foi lançado após a morte
+      de The Rev. A banda decidiu preservar parte
+      de suas contribuições, incluindo gravações
+      vocais e ideias musicais.
+
+      Mike Portnoy participou da gravação das baterias
+      do disco, respeitando as partes e a direção
+      musical que Jimmy havia deixado.
+    </p>
+  </div>
+
+</section>
+
+<section id="legado">
+
+  <h2 class="section-title">THE LEGACY</h2>
+
+  <p class="section-text">
+    The Rev deixou uma marca importante na história
+    do Avenged Sevenfold. Sua contribuição não estava
+    apenas na bateria, mas também na composição,
+    nos vocais e na liberdade criativa que ajudou
+    a definir a identidade da banda.
+
+    Seus companheiros continuaram levando sua música
+    aos palcos e mantendo viva a memória de sua
+    participação no grupo.
+
+    Para muitos fãs, sua maneira de tocar e compor
+    permanece uma das características mais especiais
+    da história do Avenged Sevenfold.
+  </p>
+
+  <div class="quote-section" style="margin-top:35px;">
+    <h2>FOREVER IN OUR HEARTS</h2>
+    <p>
+      Uma homenagem a James Owen Sullivan.
+      Sua música continua fazendo parte da história
+      do Avenged Sevenfold.
+    </p>
+  </div>
+
+</section>
+
+<section id="curiosidades">
+
+  <h2 class="section-title">CURIOSIDADES</h2>
+
+  <div class="curiosity-list">
+
+    <div class="curiosity">
+      The Rev era multi-instrumentista e também
+      tocava piano e guitarra.
+    </div>
+
+    <div class="curiosity">
+      Além do Avenged Sevenfold, participou
+      do projeto musical Pinkly Smooth.
+    </div>
+
+    <div class="curiosity">
+      Sua criatividade era reconhecida pelos
+      integrantes da banda, especialmente
+      no desenvolvimento de composições.
+    </div>
+
+    <div class="curiosity">
+      A entrevista publicada pela Modern Drummer
+      em 2008 apresenta detalhes de sua visão
+      sobre bateria, gravação e composição.
+    </div>
+
+    <div class="curiosity">
+      Sua participação musical foi preservada
+      em parte do álbum Nightmare.
+    </div>
+
+  </div>
+</section>
+
+<section class="sources">
+
+  <h2 class="section-title">FONTES & REFERÊNCIAS</h2>
+
+  <p class="section-text">
+    <a href="https://www.moderndrummer.com/2008/01/jimmy-the-rev-sullivan/"
+       target="_blank" rel="noopener">
+      Modern Drummer — Entrevista com The Rev
+    </a>
+    <br><br>
+
+    <a href="https://mail.avengedsevenfold.com/news/jimmy-the-rev-sullivan-to-appear-on-new-avenged-album-nightmare/"
+       target="_blank" rel="noopener">
+      Avenged Sevenfold — The Rev no álbum Nightmare
+    </a>
+    <br><br>
+
+    <a href="https://www.revolvermag.com/music/avenged-sevenfold-remember-jimmy-rev-sullivan/"
+       target="_blank" rel="noopener">
+      Revolver — Remembering Jimmy Sullivan
+    </a>
+    <br><br>
+
+    <a href="https://www.youtube.com/watch?v=eb0Rv6UBEIA"
+       target="_blank" rel="noopener">
+      Avenged Sevenfold — Jimmy The Rev Sullivan Tribute
+    </a>
+  </p>
+
+  <a class="back-link" href="index.html">
+    VOLTAR AO SITE PRINCIPAL
+  </a>
+
+</section>
+
+<footer>
+  <strong>AVENGED SEVENFOLD</strong>
+  <p>THE REV — JAMES OWEN SULLIVAN</p>
+  <p>Fan Site • 2026</p>
+  <p>Uma homenagem à sua música e legado.</p>
+</footer>
+
+</body>
+</html>

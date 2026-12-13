@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090810">
+
+<title>JOHNNY CHRIST | A7X</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090810;
+    color: #eeeaf5;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0d0b14;
+    border-bottom: 1px solid #382747;
+}
+
+.logo {
+    color: #c49aff;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 3px;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #8d62b5;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background:
+    linear-gradient(rgba(9,8,16,.45), #090810),
+    url('johnny.jpg') center 30% / cover no-repeat;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 8vw, 75px);
+    letter-spacing: 5px;
+    text-shadow: 0 0 25px #9b63d6;
+}
+
+.hero p {
+    color: #d1b6ef;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.line {
+    width: 90px;
+    height: 3px;
+    background: #a66bdf;
+    margin: 25px auto;
+}
+
+section {
+    padding: 70px 8%;
+}
+
+.dark {
+    background: #100d18;
+}
+
+.title {
+    font-family: 'Cinzel', serif;
+    color: #c49aff;
+    font-size: 28px;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+.intro {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.intro p {
+    color: #c9c3d2;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card, .bass-card {
+    background: #171220;
+    border: 1px solid #493157;
+    border-radius: 10px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover, .bass-card:hover {
+    transform: translateY(-5px);
+    border-color: #a66bdf;
+}
+
+.card h3, .bass-card h3 {
+    color: #c49aff;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 12px;
+}
+
+.card p, .bass-card p, .bass-card li {
+    color: #c9c3d2;
+    font-size: 13px;
+}
+
+.bass-card {
+    margin-bottom: 20px;
+}
+
+.bass-card ul {
+    padding-left: 20px;
+    margin-top: 12px;
+}
+
+.timeline {
+    border-left: 2px solid #8954b5;
+    padding-left: 25px;
+}
+
+.timeline-item {
+    margin-bottom: 28px;
+}
+
+.timeline-item h3 {
+    color: #c49aff;
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    color: #c9c3d2;
+    font-size: 14px;
+}
+
+.quote {
+    background: #171220;
+    padding: 50px 8%;
+    text-align: center;
+    color: #d7b7f4;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+}
+
+.links a {
+    display: block;
+    color: #c49aff;
+    margin: 12px 0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+.podcast {
+    padding: 35px;
+    background: linear-gradient(120deg, #21132e, #100d18);
+    border: 1px solid #75469a;
+    border-radius: 10px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.podcast h3 {
+    color: #d8b7ff;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.podcast p {
+    color: #c9c3d2;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.podcast a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(120deg, #75469a, #a45bdc);
+    padding: 12px 24px;
+    border-radius: 5px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+footer {
+    background: #07060b;
+    text-align: center;
+    padding: 30px 15px;
+    color: #81798d;
+    font-size: 11px;
+    border-top: 1px solid #30243c;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 13px;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">A7X | JOHNNY</div>
+    <a class="back" href="index.html">← VOLTAR</a>
+</header>
+
+<main>
+
+<!-- APRESENTAÇÃO -->
+
+<div class="hero">
+    <div>
+        <h1>JOHNNY CHRIST</h1>
+        <div class="line"></div>
+        <p>BASSIST • AVENGED SEVENFOLD</p>
+    </div>
+</div>
+
+<!-- QUEM É JOHNNY -->
+
+<section>
+    <div class="intro">
+        <h2 class="title">QUEM É JOHNNY CHRIST?</h2>
+
+        <p>
+        Johnny Christ é o nome artístico de Jonathan Lewis Seward,
+        baixista do Avenged Sevenfold. Ele entrou para a banda em 2002
+        e participou da construção da identidade musical do grupo
+        em diversos álbuns.
+        </p>
+
+        <p>
+        Seu estilo combina linhas de baixo marcantes, peso,
+        precisão e uma forte conexão com a bateria e as guitarras.
+        Sua contribuição ajuda a construir a base rítmica
+        característica do Avenged Sevenfold.
+        </p>
+
+        <p>
+        Além da música, Johnny também desenvolveu projetos
+        de comunicação e entretenimento, incluindo seu podcast
+        Drinks With Johnny.
+        </p>
+    </div>
+</section>
+
+<!-- INFORMAÇÕES PESSOAIS -->
+
+<section class="dark">
+    <h2 class="title">INFORMAÇÕES PESSOAIS</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Nome verdadeiro</h3>
+            <p>Jonathan Lewis Seward.</p>
+        </div>
+
+        <div class="card">
+            <h3>Nome artístico</h3>
+            <p>Johnny Christ.</p>
+        </div>
+
+        <div class="card">
+            <h3>Nascimento</h3>
+            <p>18 de novembro de 1984.</p>
+        </div>
+
+        <div class="card">
+            <h3>Origem</h3>
+            <p>Huntington Beach, Califórnia, Estados Unidos.</p>
+        </div>
+
+        <div class="card">
+            <h3>Profissão</h3>
+            <p>Baixista e apresentador.</p>
+        </div>
+
+        <div class="card">
+            <h3>Banda</h3>
+            <p>Avenged Sevenfold.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TRAJETÓRIA -->
+
+<section>
+    <h2 class="title">TRAJETÓRIA MUSICAL</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>Início da vida musical</h3>
+            <p>
+            Jonathan Lewis Seward nasceu em Huntington Beach,
+            na Califórnia. Desde jovem teve contato com o universo
+            musical e desenvolveu seu interesse pelo baixo.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2002 — Entrada no Avenged Sevenfold</h3>
+            <p>
+            Johnny entrou para o Avenged Sevenfold em 2002,
+            assumindo o baixo e passando a integrar a formação
+            que ajudaria a consolidar a identidade da banda.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2003 — Waking the Fallen</h3>
+            <p>
+            Seu primeiro álbum de estúdio com a banda foi
+            Waking the Fallen, lançado em 2003.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2005 — City of Evil</h3>
+            <p>
+            Participou de City of Evil, álbum que marcou
+            uma importante transformação sonora do grupo.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2010 — Nightmare</h3>
+            <p>
+            Participou das gravações de Nightmare,
+            um dos trabalhos mais importantes da discografia
+            do Avenged Sevenfold.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2013 — Baixo de assinatura</h3>
+            <p>
+            Desenvolveu sua colaboração com a Schecter
+            e apresentou seu modelo de baixo de assinatura.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Drinks With Johnny</h3>
+            <p>
+            Também passou a apresentar o podcast
+            Drinks With Johnny, com conversas e entrevistas
+            sobre música, entretenimento e outros assuntos.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2023 — Life Is But a Dream...</h3>
+            <p>
+            Participou do álbum Life Is But a Dream...,
+            trabalho que explora diferentes possibilidades
+            musicais e sonoras.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- BAIXOS -->
+
+<section class="dark">
+    <h2 class="title">SEUS BAIXOS</h2>
+
+    <p style="color:#c9c3d2; margin-bottom:25px;">
+    Johnny Christ é conhecido por utilizar baixos de diferentes
+    fabricantes ao longo da carreira. Entre eles estão modelos
+    Music Man e instrumentos desenvolvidos em parceria com a Schecter.
+    </p>
+
+    <div class="bass-card">
+        <h3>Schecter Johnny Christ Signature</h3>
+
+        <p>
+        Seu baixo de assinatura foi desenvolvido em colaboração
+        com a Schecter. O instrumento possui características
+        voltadas para o rock e o metal, com construção robusta
+        e eletrônica ativa.
+        </p>
+
+        <ul>
+            <li>Corpo de ash (freixo).</li>
+            <li>Braço de maple.</li>
+            <li>Escala de ébano.</li>
+            <li>34 polegadas de escala.</li>
+            <li>21 trastes.</li>
+            <li>Captadores EMG.</li>
+            <li>Ferragens douradas na versão Satin Black.</li>
+        </ul>
+    </div>
+
+    <div class="bass-card">
+        <h3>Schecter Johnny Christ-5</h3>
+
+        <p>
+        Uma versão de cinco cordas de seu modelo de assinatura,
+        desenvolvida para oferecer uma extensão maior de notas
+        graves e possibilidades de execução.
+        </p>
+
+        <ul>
+            <li>Construção com corpo de ash.</li>
+            <li>Braço de maple.</li>
+            <li>Escala de 35 polegadas.</li>
+            <li>21 trastes.</li>
+            <li>Captadores EMG.</li>
+            <li>Configuração de cinco cordas.</li>
+        </ul>
+    </div>
+
+    <div class="bass-card">
+        <h3>Music Man StingRay</h3>
+
+        <p>
+        Johnny utilizou baixos Ernie Ball Music Man StingRay
+        durante parte de sua carreira. Em entrevistas, comentou
+        sobre sua experiência com esses instrumentos.
+        </p>
+    </div>
+
+    <div class="bass-card">
+        <h3>Fender Precision Bass</h3>
+
+        <p>
+        O Fender Precision Bass também aparece em seu histórico
+        de gravações. Johnny comentou sobre sua utilização
+        durante o trabalho no álbum Nightmare.
+        </p>
+    </div>
+
+    <p style="color:#a99ab9; font-size:12px;">
+    Os equipamentos mencionados representam instrumentos
+    documentados em diferentes momentos da carreira.
+    Não significam necessariamente seu equipamento atual.
+    </p>
+</section>
+
+<!-- EQUIPAMENTOS -->
+
+<section>
+    <h2 class="title">AMPLIFICADORES E SONORIDADE</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Gallien-Krueger</h3>
+            <p>
+            Johnny já utilizou amplificadores Gallien-Krueger
+            em sua configuração de palco e gravação.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Ampeg</h3>
+            <p>
+            Gabinetes Ampeg também aparecem em registros
+            de seu equipamento de estúdio.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>MXR Bass DI</h3>
+            <p>
+            Unidades de Direct Box ajudam a criar diferentes
+            caminhos de sinal, incluindo sons limpos e distorcidos.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Chorus</h3>
+            <p>
+            Efeitos de chorus podem ser utilizados para acrescentar
+            textura e movimento ao som do baixo.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ESTILO -->
+
+<section class="dark">
+    <h2 class="title">ESTILO DE TOCAR</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Palheta</h3>
+            <p>
+            Johnny utiliza palheta para conseguir ataque,
+            definição e presença em determinadas linhas de baixo.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Fingerstyle</h3>
+            <p>
+            Também toca com os dedos, escolhendo a técnica
+            de acordo com a sonoridade desejada.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Peso e definição</h3>
+            <p>
+            Seu som busca equilibrar frequências graves,
+            presença e ataque para complementar as guitarras.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Base rítmica</h3>
+            <p>
+            Suas linhas de baixo trabalham em conjunto
+            com a bateria para dar sustentação às músicas.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- INFLUÊNCIAS -->
+
+<section>
+    <h2 class="title">INFLUÊNCIAS E REFERÊNCIAS</h2>
+
+    <p style="color:#c9c3d2; margin-bottom:25px;">
+    Johnny já comentou sobre sua admiração por diferentes
+    baixistas e estilos musicais. Entre as referências
+    mencionadas em entrevistas estão:
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Duff McKagan</h3>
+            <p>
+            Baixista do Guns N' Roses, uma referência importante
+            para Johnny no início de sua trajetória.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Steve Harris</h3>
+            <p>
+            Baixista do Iron Maiden, conhecido por suas linhas
+            marcantes e estilo característico.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Robert Trujillo</h3>
+            <p>
+            Baixista conhecido por sua técnica e presença
+            em bandas como Metallica.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PODCAST -->
+
+<section class="dark">
+    <h2 class="title">ALÉM DO AVENGED SEVENFOLD</h2>
+
+    <div class="intro">
+        <p>
+        Além de sua carreira como baixista, Johnny também
+        desenvolveu projetos ligados à comunicação e ao
+        entretenimento.
+        </p>
+    </div>
+
+    <div class="podcast">
+        <h3>DRINKS WITH JOHNNY</h3>
+
+        <p>
+        Drinks With Johnny é um podcast apresentado por Johnny
+        Christ, com entrevistas e conversas com músicos,
+        artistas e convidados de diferentes áreas.
+        </p>
+
+        <a href="https://www.youtube.com/results?search_query=Drinks+With+Johnny"
+           target="_blank"
+           rel="noopener noreferrer">
+           CONHECER O PODCAST ↗
+        </a>
+    </div>
+</section>
+
+<!-- FRASE -->
+
+<div class="quote">
+    JOHNNY CHRIST — A FORÇA DAS QUATRO CORDAS
+    NA IDENTIDADE SONORA DO AVENGED SEVENFOLD.
+</div>
+
+<!-- FONTES -->
+
+<section>
+    <h2 class="title">FONTES E CONTEÚDOS</h2>
+
+    <div class="links">
+
+        <a href="https://www.avengedsevenfold.com/"
+           target="_blank" rel="noopener noreferrer">
+           ↗ Avenged Sevenfold
+        </a>
+
+        <a href="https://www.schecterguitars.com/"
+           target="_blank" rel="noopener noreferrer">
+           ↗ Schecter Guitars
+        </a>
+
+        <a href="https://www.schecter-guitars.de/en/basses/signature-bass-models/johnny-christ-bass"
+           target="_blank" rel="noopener noreferrer">
+           ↗ Schecter Johnny Christ Signature Bass
+        </a>
+
+        <a href="https://whiplash.net/materias/entrevistas/195662-avengedsevenfold.html"
+           target="_blank" rel="noopener noreferrer">
+           ↗ Entrevista com Johnny Christ — Whiplash
+        </a>
+
+        <a href="https://www.premierguitar.com/videos/rig-rundown/avenged-sevenfold"
+           target="_blank" rel="noopener noreferrer">
+           ↗ Avenged Sevenfold Rig Rundown — Premier Guitar
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>AVENGED SEVENFOLD FAN SITE</p>
+    <p>JOHNNY CHRIST — BASSIST</p>
+    <p style="margin-top:10px;">
+    Página de fã, sem vínculo oficial com a banda.
+    </p>
+</footer>
+
+</body>
+</html>

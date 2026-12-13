@@ -1,0 +1,818 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090810">
+
+<title>ZACKY VENGEANCE | AVENGED SEVENFOLD</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090810;
+    --panel: #15111d;
+    --purple: #b58be8;
+    --purple-light: #d5baff;
+    --text: #eeeaf4;
+    --muted: #aaa1b5;
+    --border: #382a47;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    min-height: 85vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        linear-gradient(to bottom, rgba(9,8,16,.35), #090810),
+        linear-gradient(to right, rgba(9,8,16,.55), rgba(9,8,16,.15)),
+        url('zacky.jpg') center 30% / cover no-repeat;
+}
+
+.hero-content {
+    padding: 30px 20px;
+    max-width: 850px;
+}
+
+.hero-content span {
+    color: var(--purple-light);
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hero-content h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(42px, 9vw, 85px);
+    line-height: 1.15;
+    margin: 20px 0;
+    text-shadow: 0 0 25px rgba(181,139,232,.35);
+}
+
+.hero-content p {
+    color: #d2c9dc;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9,8,16,.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--purple-light);
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+section {
+    padding: 65px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    color: var(--purple-light);
+    font-size: clamp(23px, 5vw, 34px);
+    margin-bottom: 25px;
+}
+
+.section-subtitle {
+    color: var(--purple);
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    margin: 30px 0 15px;
+}
+
+p {
+    color: #d0c9d8;
+    margin-bottom: 15px;
+}
+
+strong {
+    color: #fff;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.card h3 {
+    color: var(--purple-light);
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--purple-light);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    margin: 5px 4px 5px 0;
+}
+
+.timeline {
+    border-left: 2px solid var(--purple);
+    padding-left: 25px;
+    margin-left: 8px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    background: var(--purple);
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    color: var(--purple-light);
+    font-family: 'Cinzel', serif;
+    margin-bottom: 5px;
+}
+
+.quote {
+    border-left: 3px solid var(--purple);
+    background: var(--panel);
+    padding: 25px;
+    margin-top: 25px;
+    color: #d9c7f3;
+    font-style: italic;
+}
+
+.source-list {
+    padding-left: 20px;
+}
+
+.source-list li {
+    margin: 12px 0;
+    color: var(--muted);
+}
+
+.source-list a {
+    color: var(--purple-light);
+    text-decoration: none;
+}
+
+.source-list a:hover {
+    text-decoration: underline;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 22px;
+    border: 1px solid var(--purple);
+    border-radius: 7px;
+    color: var(--purple-light);
+    text-decoration: none;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: var(--purple);
+    color: #090810;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #81778e;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 600px) {
+    nav {
+        padding: 12px 5px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 7px;
+        font-size: 9px;
+    }
+
+    header {
+        min-height: 70vh;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    section {
+        padding: 45px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="hero-content">
+        <span>AVENGED SEVENFOLD • GUITARIST</span>
+        <h1>ZACKY VENGEANCE</h1>
+        <p>THE RHYTHM GUITAR • THE PUNK ROCK SPIRIT</p>
+    </div>
+</header>
+
+<nav>
+    <a href="#biografia">BIOGRAFIA</a>
+    <a href="#trajetoria">TRAJETÓRIA</a>
+    <a href="#guitarras">GUITARRAS</a>
+    <a href="#equipamentos">EQUIPAMENTOS</a>
+    <a href="#estilo">ESTILO</a>
+    <a href="#curiosidades">CURIOSIDADES</a>
+</nav>
+
+<main>
+
+<section id="biografia">
+    <h2 class="section-title">01. BIOGRAFIA</h2>
+
+    <p>
+        <strong>Zacky Vengeance</strong>, nome artístico de Zachary James Baker,
+        é o guitarrista base e um dos membros fundadores do Avenged Sevenfold.
+        Conhecido por seus riffs marcantes, sua identidade visual e sua forte
+        presença de palco, ele é uma das figuras centrais na história da banda.
+    </p>
+
+    <p>
+        Nascido em 11 de dezembro de 1981, Zacky cresceu na Califórnia e
+        desenvolveu seu interesse pela música ouvindo bandas de punk rock,
+        metal e hardcore.
+    </p>
+
+    <p>
+        Ao contrário de muitos guitarristas que seguem uma formação musical
+        tradicional, Zacky desenvolveu grande parte de sua técnica ouvindo
+        músicas, observando outros músicos e aprendendo a tocar por conta própria.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Nome verdadeiro</h3>
+            <p>Zachary James Baker</p>
+        </div>
+
+        <div class="card">
+            <h3>Nome artístico</h3>
+            <p>Zacky Vengeance</p>
+        </div>
+
+        <div class="card">
+            <h3>Instrumento</h3>
+            <p>Guitarra elétrica e violão</p>
+        </div>
+
+        <div class="card">
+            <h3>Função</h3>
+            <p>Guitarrista base e compositor</p>
+        </div>
+
+        <div class="card">
+            <h3>Banda</h3>
+            <p>Avenged Sevenfold</p>
+        </div>
+
+        <div class="card">
+            <h3>Origem</h3>
+            <p>Califórnia, Estados Unidos</p>
+        </div>
+    </div>
+</section>
+
+<section id="trajetoria">
+    <h2 class="section-title">02. TRAJETÓRIA MUSICAL</h2>
+
+    <p>
+        Zacky participou da formação do Avenged Sevenfold em 1999.
+        Ao lado dos outros integrantes, ajudou a construir a identidade
+        musical da banda desde seus primeiros trabalhos.
+    </p>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>1999 — Fundação do Avenged Sevenfold</h3>
+            <p>
+                Zacky participa da criação da banda em Huntington Beach,
+                Califórnia, ao lado de seus amigos e futuros companheiros
+                de grupo.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2001 — Sounding the Seventh Trumpet</h3>
+            <p>
+                O primeiro álbum de estúdio apresenta a sonoridade inicial
+                da banda, com fortes elementos de metalcore e hardcore.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2003 — Waking the Fallen</h3>
+            <p>
+                O segundo álbum amplia a presença do grupo na cena do metal
+                e apresenta riffs e harmonias de guitarra mais elaborados.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2005 — City of Evil</h3>
+            <p>
+                A banda passa por uma transformação musical, explorando
+                elementos de heavy metal e hard rock. As guitarras ganham
+                ainda mais destaque.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2007 — Avenged Sevenfold</h3>
+            <p>
+                O álbum autointitulado apresenta uma variedade de estilos,
+                com composições mais experimentais e diferentes texturas
+                de guitarra.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2010 — Nightmare</h3>
+            <p>
+                Um dos momentos mais importantes e difíceis da história
+                da banda. O álbum homenageia a memória de The Rev.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2013 — Hail to the King</h3>
+            <p>
+                O grupo explora uma sonoridade mais próxima do heavy metal
+                clássico, com riffs fortes e diretos.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2016 — The Stage</h3>
+            <p>
+                A banda apresenta uma fase mais progressiva e experimental,
+                explorando novas estruturas musicais.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2023 — Life Is But a Dream...</h3>
+            <p>
+                Um trabalho experimental que mistura diferentes gêneros,
+                texturas e ideias musicais.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2026 — Dark Horse</h3>
+            <p>
+                Zacky também desenvolve seu projeto musical solo,
+                explorando sua identidade artística fora do Avenged Sevenfold.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="guitarras">
+    <h2 class="section-title">03. GUITARRAS</h2>
+
+    <p>
+        As guitarras de Zacky são parte fundamental de sua identidade.
+        Durante sua carreira, ele ficou especialmente associado aos modelos
+        personalizados da Schecter, com formatos, acabamentos e detalhes
+        próprios.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Schecter Zacky Vengeance 6661</h3>
+            <p>
+                Um de seus modelos mais conhecidos. A guitarra possui
+                construção em mogno e elementos visuais personalizados,
+                incluindo a identificação 6661.
+            </p>
+            <span class="tag">Schecter</span>
+            <span class="tag">Signature</span>
+        </div>
+
+        <div class="card">
+            <h3>Schecter S-1</h3>
+            <p>
+                Modelo associado à identidade de Zacky durante diferentes
+                fases da banda. Possui corpo de formato característico
+                e versões personalizadas.
+            </p>
+            <span class="tag">Elétrica</span>
+            <span class="tag">Série S</span>
+        </div>
+
+        <div class="card">
+            <h3>Schecter ZV-H6LLYW66D</h3>
+            <p>
+                Modelo signature apresentado pela Schecter em uma fase
+                mais recente da carreira do guitarrista, com formato
+                inspirado nas guitarras de estilo SG.
+            </p>
+            <span class="tag">Signature</span>
+            <span class="tag">H6LLYW66D</span>
+        </div>
+
+        <div class="card">
+            <h3>Gibson Les Paul</h3>
+            <p>
+                Modelos Les Paul também fizeram parte de sua trajetória
+                musical, especialmente nos primeiros anos da banda.
+            </p>
+            <span class="tag">Histórico</span>
+        </div>
+
+        <div class="card">
+            <h3>Epiphone Hummingbird</h3>
+            <p>
+                Violão mencionado por Zacky em entrevista de 2026,
+                relacionado ao trabalho em seu projeto solo.
+            </p>
+            <span class="tag">Acústico</span>
+        </div>
+
+        <div class="card">
+            <h3>Fender Stratocaster</h3>
+            <p>
+                Instrumento citado por Zacky em entrevista de 2026,
+                durante conversas sobre as guitarras utilizadas
+                em seu trabalho musical.
+            </p>
+            <span class="tag">Fender</span>
+        </div>
+
+    </div>
+
+    <h3 class="section-subtitle">A identidade 6661</h3>
+
+    <p>
+        O número 6661 é uma referência visual recorrente nas guitarras
+        personalizadas de Zacky. Ele está associado ao ano de formação
+        do Avenged Sevenfold, 1999, escrito de maneira invertida.
+    </p>
+
+    <h3 class="section-subtitle">Características de suas Schecter</h3>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Corpo</h3>
+            <p>Mogno em modelos históricos da linha signature.</p>
+        </div>
+
+        <div class="card">
+            <h3>Escala</h3>
+            <p>24,75 polegadas em modelos clássicos documentados.</p>
+        </div>
+
+        <div class="card">
+            <h3>Captadores</h3>
+            <p>Configurações Seymour Duncan em modelos históricos.</p>
+        </div>
+
+        <div class="card">
+            <h3>Ponte</h3>
+            <p>Modelos com ponte fixa do tipo Tune-O-Matic.</p>
+        </div>
+    </div>
+</section>
+
+<section id="equipamentos">
+    <h2 class="section-title">04. AMPLIFICADORES E EQUIPAMENTOS</h2>
+
+    <p>
+        Ao longo da carreira, Zacky utilizou diferentes equipamentos.
+        A configuração varia conforme a época, a gravação e a turnê.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Jet City 100HDM</h3>
+            <p>
+                Amplificador associado ao guitarrista em entrevistas
+                e demonstrações de equipamentos da época de The Stage.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Fractal Audio</h3>
+            <p>
+                Equipamentos de modelagem digital mencionados em
+                trabalhos mais recentes, incluindo seu projeto solo.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>ISP Decimator</h3>
+            <p>
+                Sistema de redução de ruído identificado em registros
+                de equipamentos da banda.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>MXR Custom Comp</h3>
+            <p>
+                Compressor identificado em registros de seu equipamento
+                de palco.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>MXR Black Label Chorus</h3>
+            <p>
+                Efeito de chorus identificado em uma demonstração
+                de equipamentos de 2013.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Ibanez LF7</h3>
+            <p>
+                Pedal de efeito Lo-Fi Filter identificado em registros
+                históricos de seu setup.
+            </p>
+        </div>
+
+    </div>
+
+    <h3 class="section-subtitle">Cordas e afinação</h3>
+
+    <p>
+        Registros de equipamentos de 2013 mostram o uso de cordas
+        Ernie Ball Skinny Top Heavy Bottom, calibre 10–52.
+        A escolha de cordas e afinações pode variar de acordo com
+        a música e o período.
+    </p>
+
+    <p>
+        Em diferentes fases, Zacky utilizou guitarras preparadas
+        para afinações específicas das músicas do Avenged Sevenfold.
+    </p>
+</section>
+
+<section id="estilo">
+    <h2 class="section-title">05. ESTILO MUSICAL</h2>
+
+    <p>
+        Zacky é conhecido principalmente por sua atuação como guitarrista
+        base. Seu trabalho é essencial para construir a estrutura rítmica
+        das músicas e criar a base para os solos e harmonias de Synyster Gates.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Punk Rock</h3>
+            <p>
+                Uma das principais influências de sua personalidade musical,
+                presente na energia e na abordagem direta de sua guitarra.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Metalcore</h3>
+            <p>
+                Riffs pesados e marcantes que ajudaram a definir
+                a sonoridade dos primeiros álbuns da banda.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Heavy Metal</h3>
+            <p>
+                Riffs e estruturas tradicionais do metal fazem parte
+                de diferentes fases de sua carreira.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Harmonias de guitarra</h3>
+            <p>
+                Seu trabalho em conjunto com Synyster Gates contribui
+                para uma das características mais reconhecíveis
+                do Avenged Sevenfold.
+            </p>
+        </div>
+
+    </div>
+
+    <h3 class="section-subtitle">Sua parceria com Synyster Gates</h3>
+
+    <p>
+        A combinação entre Zacky e Synyster é uma das marcas registradas
+        do Avenged Sevenfold. Enquanto Zacky costuma construir as bases
+        rítmicas, Synyster frequentemente assume os solos e linhas
+        de guitarra principal.
+    </p>
+
+    <p>
+        Essa divisão não é absoluta: os dois músicos também trabalham
+        juntos em harmonias, melodias e diferentes partes das composições.
+    </p>
+
+    <div class="quote">
+        A identidade das guitarras do Avenged Sevenfold nasce
+        da combinação entre duas personalidades musicais diferentes,
+        mas complementares.
+    </div>
+</section>
+
+<section id="curiosidades">
+    <h2 class="section-title">06. CURIOSIDADES</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Autodidata</h3>
+            <p>
+                Zacky desenvolveu sua forma de tocar principalmente
+                ouvindo músicas e aprendendo por conta própria.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Vengeance University</h3>
+            <p>
+                Zacky desenvolveu uma marca própria chamada
+                Vengeance University, ligada à sua identidade visual.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Compositor</h3>
+            <p>
+                Além de tocar guitarra, participa do processo criativo
+                e da construção musical do Avenged Sevenfold.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Projeto solo</h3>
+            <p>
+                Dark Horse representa uma oportunidade de explorar
+                ideias musicais fora do formato tradicional da banda.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Identidade visual</h3>
+            <p>
+                Seu visual, suas guitarras personalizadas e os símbolos
+                associados a ele fazem parte de sua identidade artística.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Parceiro de longa data</h3>
+            <p>
+                Zacky e Synyster Gates construíram juntos uma das
+                duplas de guitarristas mais reconhecidas do metal moderno.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="fontes">
+    <h2 class="section-title">07. FONTES E REFERÊNCIAS</h2>
+
+    <p>
+        Informações sobre instrumentos e equipamentos podem mudar
+        ao longo dos anos. As referências abaixo ajudam a consultar
+        entrevistas, catálogos e demonstrações históricas.
+    </p>
+
+    <ul class="source-list">
+        <li>
+            <a href="https://www.musicradar.com/news/avenged-sevenfold-talk-playing-hang-ups-practice-philosophy-and-the-stage"
+               target="_blank" rel="noopener">
+                MusicRadar — Avenged Sevenfold: equipamentos e filosofia musical
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.schecterguitars.com/"
+               target="_blank" rel="noopener">
+                Schecter Guitars — Modelos e guitarras signature
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.premierguitar.com/"
+               target="_blank" rel="noopener">
+                Premier Guitar — Rig Rundown do Avenged Sevenfold
+            </a>
+        </li>
+
+        <li>
+            <a href="https://truerecs.com/guides/zacky-vengeance-gear"
+               target="_blank" rel="noopener">
+                TrueRecs — Pesquisa de equipamentos de Zacky Vengeance
+            </a>
+        </li>
+    </ul>
+
+    <a href="index.html" class="back-button">← VOLTAR AO SITE PRINCIPAL</a>
+</section>
+
+</main>
+
+<footer>
+    AVENGED SEVENFOLD FAN SITE • ZACKY VENGEANCE
+    <br><br>
+    FAN PROJECT • NÃO OFICIAL
+</footer>
+
+</body>
+</html>

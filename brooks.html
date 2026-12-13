@@ -1,0 +1,891 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090810">
+
+<title>BROOKS WACKERMAN | AVENGED SEVENFOLD</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090810;
+    --panel: #15111d;
+    --purple: #b58be8;
+    --purple-light: #d5baff;
+    --text: #eeeaf4;
+    --muted: #aaa1b5;
+    --border: #382a47;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    min-height: 85vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        linear-gradient(to bottom, rgba(9,8,16,.30), #090810),
+        linear-gradient(to right, rgba(9,8,16,.55), rgba(9,8,16,.15)),
+        url('brooks.jpg') center 30% / cover no-repeat;
+}
+
+.hero-content {
+    padding: 30px 20px;
+    max-width: 850px;
+}
+
+.hero-content span {
+    color: var(--purple-light);
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hero-content h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 9vw, 82px);
+    line-height: 1.15;
+    margin: 20px 0;
+    text-shadow: 0 0 25px rgba(181,139,232,.35);
+}
+
+.hero-content p {
+    color: #d2c9dc;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9,8,16,.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--purple-light);
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+section {
+    padding: 65px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    color: var(--purple-light);
+    font-size: clamp(23px, 5vw, 34px);
+    margin-bottom: 25px;
+}
+
+.section-subtitle {
+    color: var(--purple);
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    margin: 30px 0 15px;
+}
+
+p {
+    color: #d0c9d8;
+    margin-bottom: 15px;
+}
+
+strong {
+    color: #fff;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.card h3 {
+    color: var(--purple-light);
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--purple-light);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    margin: 5px 4px 5px 0;
+}
+
+.timeline {
+    border-left: 2px solid var(--purple);
+    padding-left: 25px;
+    margin-left: 8px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    background: var(--purple);
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    color: var(--purple-light);
+    font-family: 'Cinzel', serif;
+    margin-bottom: 5px;
+}
+
+.quote {
+    border-left: 3px solid var(--purple);
+    background: var(--panel);
+    padding: 25px;
+    margin-top: 25px;
+    color: #d9c7f3;
+    font-style: italic;
+}
+
+.source-list {
+    padding-left: 20px;
+}
+
+.source-list li {
+    margin: 12px 0;
+    color: var(--muted);
+}
+
+.source-list a {
+    color: var(--purple-light);
+    text-decoration: none;
+}
+
+.source-list a:hover {
+    text-decoration: underline;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 22px;
+    border: 1px solid var(--purple);
+    border-radius: 7px;
+    color: var(--purple-light);
+    text-decoration: none;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: var(--purple);
+    color: #090810;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #81778e;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 600px) {
+    nav {
+        padding: 12px 5px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 7px;
+        font-size: 9px;
+    }
+
+    header {
+        min-height: 70vh;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    section {
+        padding: 45px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="hero-content">
+        <span>AVENGED SEVENFOLD • DRUMMER</span>
+        <h1>BROOKS WACKERMAN</h1>
+        <p>PRECISION • POWER • CREATIVITY</p>
+    </div>
+</header>
+
+<nav>
+    <a href="#biografia">BIOGRAFIA</a>
+    <a href="#trajetoria">TRAJETÓRIA</a>
+    <a href="#bateria">BATERIA</a>
+    <a href="#equipamentos">EQUIPAMENTOS</a>
+    <a href="#estilo">ESTILO</a>
+    <a href="#curiosidades">CURIOSIDADES</a>
+</nav>
+
+<main>
+
+<section id="biografia">
+    <h2 class="section-title">01. BIOGRAFIA</h2>
+
+    <p>
+        <strong>Brooks Wackerman</strong> é um baterista e compositor
+        norte-americano, conhecido por sua versatilidade, precisão técnica
+        e capacidade de transitar entre diferentes estilos musicais.
+    </p>
+
+    <p>
+        Nascido em Long Beach, Califórnia, Brooks cresceu em uma família
+        profundamente ligada à música. Seu pai, Chuck Wackerman, também
+        era baterista, e seus irmãos John e Chad seguiram caminhos
+        profissionais na música.
+    </p>
+
+    <p>
+        Desde criança, Brooks teve contato com a bateria e desenvolveu
+        uma relação muito próxima com o instrumento. Essa formação
+        contribuiu para sua facilidade em tocar punk rock, metal,
+        funk e outros gêneros.
+    </p>
+
+    <p>
+        Em 2015, foi anunciado oficialmente como integrante do
+        Avenged Sevenfold, assumindo a bateria após a saída de
+        Arin Ilejay.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Nome completo</h3>
+            <p>Brooks Wackerman</p>
+        </div>
+
+        <div class="card">
+            <h3>Nascimento</h3>
+            <p>15 de fevereiro de 1977</p>
+        </div>
+
+        <div class="card">
+            <h3>Origem</h3>
+            <p>Long Beach, Califórnia, Estados Unidos</p>
+        </div>
+
+        <div class="card">
+            <h3>Instrumento</h3>
+            <p>Bateria e percussão</p>
+        </div>
+
+        <div class="card">
+            <h3>Função no A7X</h3>
+            <p>Baterista</p>
+        </div>
+
+        <div class="card">
+            <h3>Entrada na banda</h3>
+            <p>2015</p>
+        </div>
+    </div>
+</section>
+
+<section id="trajetoria">
+    <h2 class="section-title">02. TRAJETÓRIA MUSICAL</h2>
+
+    <p>
+        Antes de entrar no Avenged Sevenfold, Brooks já havia construído
+        uma carreira extensa, tocando com bandas de diferentes estilos
+        e participando de gravações e turnês internacionais.
+    </p>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>Início — Bad4Good</h3>
+            <p>
+                Ainda adolescente, Brooks participou da banda Bad4Good,
+                projeto produzido e orientado pelo guitarrista Steve Vai.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Infectious Grooves</h3>
+            <p>
+                Trabalhou com o grupo de funk metal, desenvolvendo ainda
+                mais sua versatilidade e seu senso rítmico.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2001 — Bad Religion</h3>
+            <p>
+                Brooks tornou-se integrante do Bad Religion, permanecendo
+                na banda até 2015. Participou de diversos álbuns e turnês.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Tenacious D</h3>
+            <p>
+                Também trabalhou com Tenacious D, participando de turnês
+                e apresentações ao vivo.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Outros trabalhos</h3>
+            <p>
+                Ao longo da carreira, também colaborou com artistas
+                e projetos como Suicidal Tendencies, The Vandals,
+                Korn, Blink-182 e Avril Lavigne.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2015 — Avenged Sevenfold</h3>
+            <p>
+                Em 5 de novembro de 2015, a banda anunciou oficialmente
+                Brooks como seu novo baterista.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2016 — The Stage</h3>
+            <p>
+                Seu primeiro álbum de estúdio com o Avenged Sevenfold
+                foi The Stage, lançado em 2016.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2023 — Life Is But a Dream...</h3>
+            <p>
+                Participou de um dos trabalhos mais experimentais
+                da história da banda, com estruturas rítmicas
+                complexas e mudanças de dinâmica.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="bateria">
+    <h2 class="section-title">03. BATERIA</h2>
+
+    <p>
+        Brooks é conhecido por utilizar baterias grandes, com diversos
+        tambores e pratos. Sua configuração permite explorar diferentes
+        texturas sonoras, desde grooves pesados até passagens técnicas
+        e progressivas.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>DW Custom Acrylic</h3>
+            <p>
+                Kit de acrílico personalizado da Drum Workshop utilizado
+                durante a turnê Life Is But a Dream.... Seu acabamento
+                vermelho transparente chama bastante atenção no palco.
+            </p>
+            <span class="tag">DW</span>
+            <span class="tag">Acrílico</span>
+        </div>
+
+        <div class="card">
+            <h3>Dois bumbos</h3>
+            <p>
+                Brooks utiliza configurações com dois bumbos para executar
+                padrões de pedal duplo e criar passagens rítmicas intensas.
+            </p>
+            <span class="tag">Double Bass</span>
+        </div>
+
+        <div class="card">
+            <h3>Tom-toms</h3>
+            <p>
+                Seus kits incluem diversos tons, que permitem criar
+                frases com diferentes alturas e combinações rítmicas.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Floor Toms</h3>
+            <p>
+                Os tons de chão ajudam a construir passagens graves
+                e preenchimentos com bastante impacto.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Caixa</h3>
+            <p>
+                A caixa é uma parte importante de sua sonoridade,
+                oferecendo ataque e definição aos grooves.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Configuração personalizada</h3>
+            <p>
+                Brooks adapta o posicionamento e a quantidade de peças
+                de acordo com as necessidades musicais de cada projeto.
+            </p>
+        </div>
+
+    </div>
+
+    <h3 class="section-subtitle">A bateria na turnê de 2023</h3>
+
+    <p>
+        Durante a turnê de Life Is But a Dream..., Brooks apresentou
+        um kit DW de acrílico com acabamento vermelho, ferragens
+        cromadas, peles Remo e pratos Istanbul Agop.
+    </p>
+
+    <p>
+        A configuração foi apresentada em um vídeo especial da revista
+        Modern Drummer, gravado durante a turnê.
+    </p>
+
+    <div class="quote">
+        O kit de bateria de Brooks não é apenas uma coleção de peças:
+        é uma ferramenta que permite explorar diferentes dinâmicas,
+        timbres e possibilidades musicais.
+    </div>
+</section>
+
+<section id="equipamentos">
+    <h2 class="section-title">04. EQUIPAMENTOS E ACESSÓRIOS</h2>
+
+    <p>
+        Brooks utiliza equipamentos de diferentes fabricantes.
+        Os modelos podem variar conforme o projeto, a gravação
+        e a turnê.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Drum Workshop (DW)</h3>
+            <p>
+                Fabricante associado às baterias personalizadas
+                utilizadas por Brooks em apresentações e gravações.
+            </p>
+            <span class="tag">Baterias</span>
+        </div>
+
+        <div class="card">
+            <h3>Remo</h3>
+            <p>
+                Fabricante de peles de bateria utilizado por Brooks.
+                Entre os modelos documentados estão Powerstroke,
+                Ambassador e Controlled Sound.
+            </p>
+            <span class="tag">Peles</span>
+        </div>
+
+        <div class="card">
+            <h3>Istanbul Agop</h3>
+            <p>
+                Marca de pratos associada ao seu setup de bateria
+                em turnês mais recentes.
+            </p>
+            <span class="tag">Pratos</span>
+        </div>
+
+        <div class="card">
+            <h3>Innovative Percussion</h3>
+            <p>
+                Fabricante de baquetas e acessórios de percussão
+                associado a Brooks, incluindo produtos signature.
+            </p>
+            <span class="tag">Baquetas</span>
+        </div>
+
+        <div class="card">
+            <h3>MixWave</h3>
+            <p>
+                Plataforma associada a uma biblioteca virtual de bateria
+                com a sonoridade de Brooks Wackerman.
+            </p>
+            <span class="tag">Áudio digital</span>
+        </div>
+
+        <div class="card">
+            <h3>Zildjian</h3>
+            <p>
+                Marca de pratos utilizada por Brooks em fases anteriores
+                de sua carreira.
+            </p>
+            <span class="tag">Histórico</span>
+        </div>
+
+    </div>
+
+    <h3 class="section-subtitle">Peles de bateria</h3>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Powerstroke 77</h3>
+            <p>
+                Modelo de pele de caixa presente entre os equipamentos
+                associados ao baterista.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Powerstroke 3 Clear</h3>
+            <p>
+                Pele transparente utilizada para bumbo, com ataque
+                definido e resposta focada.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Ambassador</h3>
+            <p>
+                Linha de peles Remo utilizada em diferentes aplicações
+                de bateria.
+            </p>
+        </div>
+    </div>
+
+    <h3 class="section-subtitle">Baquetas</h3>
+
+    <p>
+        Brooks também possui associação com a Innovative Percussion,
+        fabricante que desenvolveu produtos ligados ao seu trabalho.
+        Suas escolhas de baquetas estão relacionadas à resposta,
+        controle e dinâmica que procura durante as apresentações.
+    </p>
+</section>
+
+<section id="estilo">
+    <h2 class="section-title">05. ESTILO E TÉCNICA</h2>
+
+    <p>
+        Uma das maiores características de Brooks é sua versatilidade.
+        Ele consegue adaptar sua execução a diferentes gêneros,
+        mantendo precisão, energia e musicalidade.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Double Bass</h3>
+            <p>
+                Utiliza os dois pedais de bumbo para criar padrões
+                rítmicos complexos e passagens rápidas.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Precisão</h3>
+            <p>
+                Sua execução é marcada por controle rítmico,
+                consistência e atenção aos detalhes.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Grooves</h3>
+            <p>
+                Seus grooves combinam força, dinâmica e diferentes
+                influências musicais.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Fill-ins</h3>
+            <p>
+                Utiliza preenchimentos variados, explorando
+                os tons, a caixa e os pratos.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Progressividade</h3>
+            <p>
+                Consegue trabalhar com compassos, mudanças de dinâmica
+                e estruturas rítmicas menos convencionais.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Versatilidade</h3>
+            <p>
+                Sua experiência em punk, funk, metal e rock contribui
+                para uma linguagem musical diversificada.
+            </p>
+        </div>
+
+    </div>
+
+    <h3 class="section-subtitle">Influências musicais</h3>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Tommy Aldridge</h3>
+            <p>
+                Brooks já destacou a precisão e a execução de Tommy
+                como referências importantes para seu desenvolvimento
+                no pedal duplo.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Terry Bozzio</h3>
+            <p>
+                Conhecido por sua abordagem criativa e complexa,
+                é uma das grandes referências musicais de Brooks.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Tomas Haake</h3>
+            <p>
+                Baterista do Meshuggah, reconhecido por seus padrões
+                rítmicos complexos e sua precisão.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Gene Hoglan</h3>
+            <p>
+                Outro nome importante no universo da bateria pesada,
+                conhecido por sua técnica e velocidade.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="curiosidades">
+    <h2 class="section-title">06. CURIOSIDADES</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Família musical</h3>
+            <p>
+                Seu pai e seus irmãos também são músicos,
+                formando uma família com forte ligação com a bateria.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Steve Vai</h3>
+            <p>
+                No início da carreira, participou do Bad4Good,
+                projeto produzido e orientado por Steve Vai.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Conhecia o A7X</h3>
+            <p>
+                Brooks conheceu os integrantes do Avenged Sevenfold
+                durante a Warped Tour de 2004.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Respeito por The Rev</h3>
+            <p>
+                Brooks reconhece a criatividade de Jimmy "The Rev"
+                Sullivan e considera uma honra interpretar suas partes.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Compositor</h3>
+            <p>
+                Além de interpretar músicas, Brooks também participa
+                criativamente do processo de composição do Avenged Sevenfold.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Estúdio e palco</h3>
+            <p>
+                Sua carreira inclui trabalhos de estúdio, gravações
+                com diferentes artistas e apresentações internacionais.
+            </p>
+        </div>
+
+    </div>
+
+    <h3 class="section-subtitle">Brooks e The Rev</h3>
+
+    <p>
+        Ao entrar no Avenged Sevenfold, Brooks assumiu a responsabilidade
+        de interpretar as partes de bateria originalmente criadas por
+        Jimmy "The Rev" Sullivan.
+    </p>
+
+    <p>
+        Em entrevistas, Brooks falou sobre o respeito que tinha por
+        Jimmy e sobre a importância de estudar suas composições.
+        Ao mesmo tempo, procurou acrescentar sua própria personalidade
+        musical ao trabalho da banda.
+    </p>
+</section>
+
+<section id="fontes">
+    <h2 class="section-title">07. FONTES E REFERÊNCIAS</h2>
+
+    <p>
+        Consulte as referências abaixo para conhecer melhor a carreira,
+        os equipamentos e a técnica de Brooks Wackerman.
+    </p>
+
+    <ul class="source-list">
+
+        <li>
+            <a href="https://www.avengedsevenfold.com/news/brooks-wackerman-joins-avenged-sevenfold/"
+               target="_blank" rel="noopener">
+                Avenged Sevenfold — Anúncio oficial da entrada de Brooks (2015)
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.moderndrummer.com/"
+               target="_blank" rel="noopener">
+                Modern Drummer — Entrevistas e conteúdo sobre bateria
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.youtube.com/watch?v=5J4-SBrOvFU"
+               target="_blank" rel="noopener">
+                Modern Drummer — Brooks Wackerman Tour Kit Rundown
+            </a>
+        </li>
+
+        <li>
+            <a href="https://remo.com/profile/brooks-wackerman"
+               target="_blank" rel="noopener">
+                Remo — Perfil oficial do artista
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.musicradar.com/news/brooks-wackerman-on-making-his-mark-with-metal-masters-avenged-sevenfold"
+               target="_blank" rel="noopener">
+                MusicRadar — Entrevista sobre sua carreira no Avenged Sevenfold
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.sweetwater.com/insync/brooks-wackerman-artist-spotlight/"
+               target="_blank" rel="noopener">
+                Sweetwater — Brooks Wackerman Artist Spotlight e equipamentos
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.avengedsevenfold.com/news/avenged-sevenfold-brooks-wackerman-california-dreamin-"
+               target="_blank" rel="noopener">
+                Avenged Sevenfold — Entrevista de Brooks com Screamer Magazine
+            </a>
+        </li>
+
+    </ul>
+
+    <a href="index.html" class="back-button">
+        ← VOLTAR AO SITE PRINCIPAL
+    </a>
+</section>
+
+</main>
+
+<footer>
+    AVENGED SEVENFOLD FAN SITE • BROOKS WACKERMAN
+    <br><br>
+    FAN PROJECT • NÃO OFICIAL
+</footer>
+
+</body>
+</html>
