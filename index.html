@@ -4,183 +4,1011 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Avenged Sevenfold</title>
+<meta name="theme-color" content="#090810">
+<title>AVENGED SEVENFOLD | A7X</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
+  background: #090810;
+  color: #eee8f4;
+  font-family: 'Inter', sans-serif;
 }
 
 header {
-  background: #111;
-  padding: 22px 12px;
+  background: #090810;
+  padding: 22px 15px;
   text-align: center;
-  border-bottom: 2px solid #a00000;
+  border-bottom: 1px solid #473254;
 }
 
-header h1 {
-  color: #d00000;
-  font-size: 27px;
-  letter-spacing: 2px;
+.logo {
+  width: 180px;
+  max-width: 85%;
+  height: auto;
+  display: block;
+  margin: auto;
 }
 
 nav {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 18px;
-  padding: 16px 8px;
-  background: #181818;
+  gap: 22px;
+  padding: 18px 8px;
+  background: #11101a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 nav a {
-  color: white;
+  color: #d5c4e5;
   text-decoration: none;
-  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
+nav a:hover { color: #c58aff; }
+
 .hero {
-  min-height: 360px;
+  min-height: 490px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 30px 15px;
+  padding: 35px 20px;
+  position: relative;
+  overflow: hidden;
   background:
-    linear-gradient(#000b, #000e),
-    radial-gradient(circle, #5b0000, #080808 70%);
+    radial-gradient(ellipse at 15% 30%, #70428c 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 75%, #283c77 0%, transparent 45%),
+    linear-gradient(135deg,#090810,#24152e,#090810);
 }
 
-.hero h2 {
-  font-size: 36px;
-  color: #d00000;
-  margin-bottom: 15px;
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border: 1px solid #c18bff66;
+  border-radius: 50%;
+  box-shadow: 0 0 80px #9e5bca44,
+              inset 0 0 70px #9e5bca33;
+}
+
+.hero h1 {
+  position: relative;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(25px, 7vw, 43px);
+  letter-spacing: 3px;
+  text-shadow: 0 0 25px #b77cff;
 }
 
 .hero p {
-  color: #ccc;
-  font-size: 16px;
+  position: relative;
+  margin-top: 18px;
+  color: #d4bce9;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.hero small {
+  position: relative;
+  margin-top: 35px;
+  letter-spacing: 5px;
+  color: #c18bff;
 }
 
 section {
-  padding: 35px 20px;
+  padding: 48px 20px;
 }
 
-section h2 {
-  color: #d00000;
-  margin-bottom: 20px;
-  border-bottom: 1px solid #444;
-  padding-bottom: 10px;
+.section-title {
+  font-family: 'Cinzel', serif;
+  color: #d1a5ff;
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
 }
 
-.album {
-  background: #171717;
-  margin: 12px 0;
-  padding: 18px;
-  border-left: 4px solid #a00000;
-  border-radius: 5px;
+.intro {
+  color: #bcb4c6;
+  line-height: 1.9;
+  font-size: 14px;
 }
 
-.album h3 {
+.highlight {
+  text-align: center;
+  padding: 65px 24px;
+  background:
+    radial-gradient(circle at 50% 50%, #57366e, transparent 70%),
+    #12101c;
+  border-top: 1px solid #49345d;
+  border-bottom: 1px solid #49345d;
+}
+
+.highlight h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 27px;
+  color: #e4c9ff;
+}
+
+.highlight p {
+  color: #c1b2d2;
+  margin-top: 15px;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.album-details {
+  margin: 24px 0;
+  background: #12101b;
+  border: 1px solid #463451;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.album-details[open] {
+  border-color: #a16ac5;
+}
+
+.album-summary {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  cursor: pointer;
+  list-style: none;
+  background: linear-gradient(120deg,#21182e,#11101a);
+}
+
+.album-summary::-webkit-details-marker {
+  display: none;
+}
+
+.album-summary img {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 0 18px #000;
+}
+
+.album-info {
+  flex: 1;
+}
+
+.album-info h3 {
+  font-family: 'Cinzel', serif;
+  color: #e1c4ff;
+  font-size: 15px;
+}
+
+.album-info p {
+  font-size: 11px;
+  color: #aaa0b8;
+  margin-top: 8px;
+}
+
+.arrow {
+  color: #c18bff;
+  font-size: 20px;
+}
+
+.album-details[open] .arrow {
+  transform: rotate(180deg);
+}
+
+.album-description {
+  padding: 15px;
+  color: #b9afc5;
+  font-size: 13px;
+  line-height: 1.8;
+  border-top: 1px solid #34283f;
+}
+
+.song {
+  padding: 17px 16px;
+  border-top: 1px solid #30283a;
+}
+
+.song h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  color: #d9b1ff;
   margin-bottom: 8px;
-  color: #eee;
 }
 
-.album p {
-  color: #aaa;
+.song p {
+  font-size: 13px;
+  color: #bcb5c7;
+  line-height: 1.8;
+}
+
+.song-number {
+  color: #8760a8;
+  margin-right: 6px;
 }
 
 footer {
   text-align: center;
-  background: #111;
-  padding: 22px;
-  color: #777;
+  padding: 35px 15px;
+  background: #08070d;
+  border-top: 1px solid #45304f;
+  color: #93889e;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer strong {
+  font-family: 'Cinzel', serif;
+  color: #d1a5ff;
+  letter-spacing: 3px;
+}
+
+@media(max-width:380px) {
+  .album-summary img {
+    width: 72px;
+    height: 72px;
+  }
+  .album-info h3 {
+    font-size: 12px;
+  }
+}
+
+.members-section {
+  padding: 90px 6%;
+  background:
+    radial-gradient(ellipse at top, #291044, #08070d 70%);
+  color: white;
+  text-align: center;
+}
+
+.members-section h2 {
+  font-size: 42px;
+  letter-spacing: 7px;
+  margin-bottom: 10px;
+}
+
+.members-subtitle {
+  color: #bd91e8;
+  letter-spacing: 4px;
+  margin-bottom: 45px;
+}
+
+.members-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.member-card {
+  background: #15111e;
+  border: 1px solid #633a82;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .3s;
+  text-align: left;
+}
+
+.member-card:hover {
+  transform: translateY(-8px);
+  border-color: #bd70ff;
+  box-shadow: 0 0 25px #8128bd55;
+}
+
+.member-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.member-info {
+  padding: 20px;
+}
+
+.member-info h3 {
+  font-size: 19px;
+  letter-spacing: 2px;
+  margin: 0 0 8px;
+}
+
+.member-info p {
+  color: #aaa;
+}
+
+.member-info span {
+  color: #c17aff;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.member-info details {
+  margin-top: 18px;
+  border-top: 1px solid #493054;
+  padding-top: 12px;
+}
+
+.member-info summary {
+  cursor: pointer;
+  color: #d5a3ff;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.member-info details p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+.former-section {
+  padding: 80px 6%;
+  background: linear-gradient(180deg, #100b18, #08070d);
+  color: white;
+  text-align: center;
+}
+
+.former-section h2 {
+  font-size: 36px;
+  letter-spacing: 6px;
+  color: #c58aff;
+}
+
+.former-subtitle {
+  color: #aaa;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+
+.former-section .member-card {
+  border-color: #57366d;
+}
+
+.former-section .member-card:hover {
+  border-color: #c58aff;
+}
+
+.former-section .member-info span {
+  color: #c58aff;
+}
+
+.menu-container {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  z-index: 9999;
+}
+
+.menu-button {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 34px;
+  cursor: pointer;
+  padding: 5px 12px;
+}
+
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 48px;
+  min-width: 180px;
+  background: #171020;
+  border: 1px solid #75469a;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px #0009;
+}
+
+.menu-dropdown a {
+  display: block;
+  padding: 13px 17px;
+  color: white;
+  text-decoration: none;
+}
+
+.menu-dropdown a:hover {
+  background: #43245e;
+  color: #d6a5ff;
+}
+.site-footer {
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 60px;
+  background: #100b18;
+  border-top: 1px solid #75469a;
+  color: #aaa;
+}
+
+.site-footer h3 {
+  color: #c69aff;
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin: 10px 0;
+}
+
+.site-footer p {
   font-size: 13px;
 }
+.banner {
+    width: 100%;
+    height: 320px;
+    background-image: url("banner.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.40);
+}
+.hero-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.hero-brand img {
+    width: 200px;
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px #b66cff);
+}
+
+
+.hero-brand h1 {
+    margin: 0;
+    text-align: center;
+}
+.
 </style>
 </head>
 
+
 <body>
 
-<header>
-  <h1>AVENGED SEVENFOLD</h1>
+<div class="menu-container">
+  <button class="menu-button" onclick="toggleMenu()">
+    ⋮
+  </button>
+
+  <div class="menu-dropdown" id="menuDropdown">
+    <a href="#inicio">Início</a>
+    <a href="#discografia">Discografia</a>
+    <a href="#membros">Membros</a>
+    <a href="#ex-membros">Ex-membros</a>
+    <a href="#sobre">Sobre o site</a>
+  </div>
+</div>
+
+
+<header class="banner">
 </header>
 
 <nav>
   <a href="#inicio">Início</a>
   <a href="#historia">História</a>
-  <a href="#discografia">Álbuns</a>
-  <a href="#musicas">Músicas</a>
+  <a href="#discografia">Discografia</a>
+  <a href="#membros">MEMBROS</a>
+  <a href="#ex-membros">EX-MEMBROS</a>
 </nav>
 
-<div class="hero" id="inicio">
-  <h2>AVENGED SEVENFOLD</h2>
-  <p>One Band. One Legacy. A7X.</p>
+<div class="hero-brand">
+    <img src="deathbat.png" alt="Logo Avenged Sevenfold">
+    <h1>AVENGED SEVENFOLD</h1>
+  <p>WELCOME TO THE DREAM</p>
+  <small>EST. 1999</small>
 </div>
 
 <section id="historia">
-  <h2>Sobre a banda</h2>
-  <p>
+  <h2 class="section-title">A BANDA</h2>
+  <p class="intro">
     Avenged Sevenfold é uma banda americana de
-    heavy metal formada em 1999, conhecida por
-    sua sonoridade marcante, solos de guitarra
-    e grandes apresentações ao vivo.
+    heavy metal formada em Huntington Beach,
+    Califórnia, em 1999.
+
+    Ao longo de sua carreira, a banda construiu
+    uma identidade musical própria, passando
+    pelo metalcore, heavy metal e experimentações
+    progressivas e alternativas.
+
+    Seus trabalhos exploram temas como
+    mortalidade, existência, religião, tecnologia,
+    sociedade e conflitos humanos.
   </p>
+  
 </section>
+
+<div class="highlight">
+  <h2>Life Is But a Dream...</h2>
+  <p>
+    Uma viagem pela existência, consciência,
+    realidade e imaginação.
+  </p>
+</div>
 
 <section id="discografia">
-  <h2>Discografia</h2>
+  <h2 class="section-title">DISCOGRAFIA</h2>
+  <p class="intro">
+    Oito álbuns. Diferentes épocas.
+    Uma história musical extraordinária.
+    Selecione um álbum para explorar suas faixas
+    e interpretações.
+  </p>
 
-  <div class="album">
-    <h3>City of Evil</h3>
-    <p>2005 - Um dos álbuns mais marcantes da banda.</p>
-  </div>
-
-  <div class="album">
-    <h3>Avenged Sevenfold</h3>
-    <p>2007 - O álbum conhecido como White Album.</p>
-  </div>
-
-  <div class="album">
-    <h3>Nightmare</h3>
-    <p>2010 - Um dos trabalhos mais emblemáticos.</p>
-  </div>
-
-  <div class="album">
-    <h3>Hail to the King</h3>
-    <p>2013 - Um álbum de grande destaque.</p>
-  </div>
-
-  <div class="album">
-    <h3>Life Is But a Dream...</h3>
-    <p>2023 - Uma fase experimental da banda.</p>
-  </div>
-</section>
-
-<section id="musicas">
-  <h2>Músicas famosas</h2>
-
-  <div class="album">Afterlife</div>
-  <div class="album">Bat Country</div>
-  <div class="album">Nightmare</div>
-  <div class="album">Hail to the King</div>
-  <div class="album">The Stage</div>
-  <div class="album">Nobody</div>
+  <div id="album-list"></div>
 </section>
 
 <footer>
-  <p>Site de fã - Avenged Sevenfold</p>
-  <p>© 2026 - A7X Fan Site</p>
+  <strong>AVENGED SEVENFOLD</strong>
+  <p>Fan Site • 2026</p>
+  <p>Projeto independente dedicado à banda.</p>
+  <p>As interpretações das músicas são comentários editoriais.</p>
 </footer>
+
+<script>
+const albums = [
+
+{
+name:"Sounding the Seventh Trumpet",
+year:"2001",
+cover:"https://s3.dualstack.us-east-1.amazonaws.com/busites_www/avengedsevenfold/user_data/5/uploads/sounding_the_seventh_trumpet_1678133359.jpg",
+description:"O álbum de estreia apresenta a fase inicial da banda, com forte influência do metalcore e letras que abordam conflitos pessoais, religião e identidade.",
+songs:[
+["To End the Rapture","Uma introdução instrumental que estabelece uma atmosfera dramática e religiosa."],
+["Turn the Other Way","Questiona comportamentos sociais e a dificuldade de encontrar o próprio caminho."],
+["Darkness Surrounding","Explora a escuridão, o medo e os conflitos internos."],
+["The Art of Subconscious Illusion","Trabalha a relação entre percepção, consciência e ilusão."],
+["We Come Out at Night","Retrata rebeldia, liberdade e a identidade de quem vive à margem."],
+["Lips of Deceit","Aborda falsidade, manipulação e traição."],
+["Warmness on the Soul","Uma declaração de amor e carinho por alguém especial."],
+["An Epic of Time Wasted","Reflete sobre escolhas, oportunidades e tempo perdido."],
+["Breaking Their Hold","Fala sobre romper limitações e conquistar independência."],
+["Forgotten Faces","Explora lembranças e pessoas deixadas para trás."],
+["Thick and Thin","Aborda amizade, companheirismo e lealdade."],
+["Streets","Retrata experiências, conflitos e a realidade das ruas."],
+["Shattered by Broken Dreams","Explora frustrações e sonhos destruídos."]
+]
+},
+
+{
+name:"Waking the Fallen",
+year:"2003",
+cover:"https://s3.dualstack.us-east-1.amazonaws.com/busites_www/avengedsevenfold/user_data/5/uploads/waking_the_fallen_1678133197.jpg",
+description:"Um trabalho marcante da fase metalcore da banda, com contrastes entre agressividade, melodias e temas espirituais.",
+songs:[
+["Waking the Fallen","Uma abertura de atmosfera religiosa e sombria, ligada à ideia de despertar."],
+["Unholy Confessions","Aborda conflitos pessoais, culpa, segredos e relações complicadas."],
+["Chapter Four","Utiliza referências à história de Caim e Abel para explorar inveja e consequências."],
+["Remenissions","Reflete sobre memórias, sofrimento e acontecimentos que permanecem na mente."],
+["Desecrate Through Reverence","Questiona hipocrisia e manipulação de valores religiosos."],
+["Eternal Rest","Explora mortalidade, perda e a ideia de descanso após a vida."],
+["Second Heartbeat","Fala sobre juventude, mudanças e a dificuldade de seguir em frente."],
+["Radiant Eclipse","Apresenta imagens de escuridão e transformação, com atmosfera apocalíptica."],
+["I Won't See You Tonight, Part 1","Aborda sofrimento emocional, desespero e a importância de reconhecer a dor humana."],
+["I Won't See You Tonight, Part 2","Apresenta outro lado dessa narrativa, explorando culpa, perda e consequências."],
+["Clairvoyant Disease","Questiona a percepção da realidade e a capacidade de compreender o destino."],
+["And All Things Will End","Reflete sobre mortalidade, fim dos ciclos e inevitabilidade das mudanças."]
+]
+},
+
+{
+name:"City of Evil",
+year:"2005",
+cover:"https://s3.dualstack.us-east-1.amazonaws.com/busites_www/avengedsevenfold/user_data/5/uploads/city_of_evil_1678133061.jpg",
+description:"Uma mudança importante na sonoridade da banda, com guitarras melódicas, solos elaborados e elementos do heavy metal clássico.",
+songs:[
+["Beast and the Harlot","Utiliza imagens bíblicas para abordar corrupção, decadência e ganância."],
+["Burn It Down","Fala sobre ambição, conflito e consequências de escolhas destrutivas."],
+["Blinded in Chains","Questiona manipulação, poder e controle social."],
+["Bat Country","Inspirada na obra Medo e Delírio em Las Vegas, aborda excessos e experiências caóticas."],
+["Trashed and Scattered","Expressa rebeldia, frustração e enfrentamento de falsidade."],
+["Seize the Day","Reflete sobre a fragilidade da vida, o amor e a importância de aproveitar o presente."],
+["Sidewinder","Apresenta uma narrativa sobre traição, vingança e consequências."],
+["The Wicked End","Trabalha imagens de destruição, julgamento e fim dos tempos."],
+["Strength of the World","Conta uma história de perda, vingança e busca por justiça."],
+["Betrayed","Aborda traição, idolatria e as consequências de confiar cegamente."],
+["M.I.A.","Retrata a guerra e os conflitos emocionais de quem participa dela."]
+]
+},
+
+{
+name:"Avenged Sevenfold",
+year:"2007",
+cover:"https://s3.dualstack.us-east-1.amazonaws.com/busites_www/avengedsevenfold/user_data/5/uploads/avenged_sevenfold_1678132909.jpg",
+description:"Conhecido como White Album, o disco mistura diferentes estilos e apresenta algumas das composições mais conhecidas da banda.",
+songs:[
+["Critical Acclaim","Questiona hipocrisia, discursos de autoridade e contradições sociais."],
+["Almost Easy","Fala sobre reconhecer erros e tentar mudar comportamentos."],
+["Scream","Explora desejo, impulsividade e o lado obscuro das relações."],
+["Afterlife","Questiona o que existe depois da morte e a vontade de retornar à vida."],
+["Gunslinger","Aborda saudade, distância e a esperança de reencontrar pessoas queridas."],
+["Unbound (The Wild Ride)","Celebra liberdade, juventude e a experiência de viver intensamente."],
+["Brompton Cocktail","Trata de mortalidade e de decisões difíceis diante do sofrimento."],
+["Lost","Explora a perda de referências e a dificuldade de encontrar identidade."],
+["A Little Piece of Heaven","Uma narrativa de humor macabro que mistura obsessão, ciúme e terror."],
+["Dear God","Uma canção sobre distância, saudade e vontade de proteger alguém amado."]
+]
+},
+
+{
+name:"Nightmare",
+year:"2010",
+cover:"https://s3.dualstack.us-east-1.amazonaws.com/busites_www/avengedsevenfold/user_data/5/uploads/nightmare_1678132770.jpg",
+description:"Um álbum emocionalmente intenso, marcado pela homenagem ao baterista The Rev e por temas de perda, memória e mortalidade.",
+songs:[
+["Nightmare","Apresenta um cenário sombrio de culpa, consequências e julgamento."],
+["Welcome to the Family","Aborda pertencimento, dificuldades e a entrada em um mundo desconhecido."],
+["Danger Line","Retrata os conflitos de um soldado diante da guerra e da mortalidade."],
+["Buried Alive","Explora isolamento, transformação e a sensação de estar preso."],
+["Natural Born Killer","Expressa agressividade e questiona a violência presente na sociedade."],
+["So Far Away","Uma homenagem à amizade, à saudade e à memória de alguém perdido."],
+["God Hates Us","Expressa revolta, raiva e questionamentos diante de situações injustas."],
+["Victim","Explora luto, ausência e a dificuldade de lidar com uma perda."],
+["Tonight the World Dies","Reflete sobre mortalidade, arrependimentos e fragilidade da existência."],
+["Fiction","Uma composição sobre despedida, mortalidade e passagem do tempo."],
+["Save Me","Uma longa reflexão sobre culpa, solidão, arrependimento e busca por redenção."]
+]
+},
+
+{
+name:"Hail to the King",
+year:"2013",
+cover:"https://s3.dualstack.us-east-1.amazonaws.com/busites_www/avengedsevenfold/user_data/5/uploads/hail_to_the_king_1678132591.jpg",
+description:"Com uma sonoridade mais direta e influências do heavy metal tradicional, o álbum apresenta temas de poder, guerra e autoridade.",
+songs:[
+["Shepherd of Fire","Apresenta uma figura de influência e tentação, com referências religiosas."],
+["Hail to the King","Explora poder, autoridade, domínio e ascensão de um governante."],
+["Doing Time","Aborda impulsividade, excessos e consequências de escolhas pessoais."],
+["This Means War","Utiliza imagens de batalha para representar conflitos e confrontos."],
+["Requiem","Apresenta uma atmosfera religiosa e reflexões sobre julgamento e destino."],
+["Crimson Day","Fala sobre esperança, amor e possibilidade de superar tempos difíceis."],
+["Heretic","Questiona intolerância, fanatismo e julgamentos feitos em nome da religião."],
+["Coming Home","Explora a jornada, o retorno e a busca por pertencimento."],
+["Planets","Utiliza imagens cósmicas para refletir sobre destruição e transformação."],
+["Acid Rain","Uma reflexão sobre guerra, mortalidade, humanidade e esperança."]
+]
+},
+
+{
+name:"The Stage",
+year:"2016",
+cover:"https://s3.dualstack.us-east-1.amazonaws.com/busites_www/avengedsevenfold/user_data/5/uploads/the_stage_album_cover_sept8_cmyk_1678132318.jpg",
+description:"Um álbum conceitual e progressivo que investiga inteligência artificial, tecnologia, humanidade e o lugar do ser humano no universo.",
+songs:[
+["The Stage","Questiona a humanidade, a tecnologia, o poder e o comportamento coletivo."],
+["Paradigm","Reflete sobre inteligência artificial, identidade e futuro da humanidade."],
+["Sunny Disposition","Aborda contradições humanas e a maneira como encaramos conflitos."],
+["God Damn","Questiona comportamento humano, intolerância e arrogância."],
+["Creating God","Explora inteligência artificial e a tentativa humana de criar algo à sua imagem."],
+["Angels","Apresenta reflexões sobre humanidade, espiritualidade e responsabilidade."],
+["Simulation","Questiona a realidade e a possibilidade de vivermos em uma simulação."],
+["Higher","Explora evolução, consciência e busca por compreender o universo."],
+["Roman Sky","Inspirada na história de Giordano Bruno, aborda conhecimento e liberdade de pensamento."],
+["Fermi Paradox","Questiona por que ainda não encontramos evidências de outras civilizações no universo."],
+["Exist","Uma longa reflexão musical sobre universo, existência e consciência."]
+]
+},
+
+{
+name:"Life Is But a Dream...",
+year:"2023",
+cover:"https://s3.dualstack.us-east-1.amazonaws.com/busites_www/avengedsevenfold/user_data/13/uploads/a7x_lifeisbutadream_digitalcover_1764970086.jpg",
+description:"Uma obra experimental e filosófica. O álbum explora existência, consciência, mortalidade, realidade e a experiência de estar vivo.",
+songs:[
+["Game Over","Reflete sobre a brevidade da vida, a passagem do tempo e a existência."],
+["Mattel","Questiona identidade, expectativas sociais e a sensação de viver em uma realidade artificial."],
+["Nobody","Explora consciência, mortalidade e a relação entre indivíduo e universo."],
+["We Love You","Questiona a busca constante por sucesso, consumo, reconhecimento e poder."],
+["Cosmic","Uma viagem filosófica sobre existência, conexão, tempo e universo."],
+["Beautiful Morning","Explora liberdade, transformação e a possibilidade de enxergar a vida de outra maneira."],
+["Easier","Aborda contradições humanas e a dificuldade de mudar padrões de comportamento."],
+["G","Questiona a ideia de uma entidade divina e a relação da humanidade com o poder."],
+["(O)rdinary","Explora identidade, tecnologia e o desejo de compreender o que significa ser humano."],
+["(D)eath","Apresenta uma reflexão teatral sobre mortalidade, despedida e finitude."],
+["Life Is But a Dream","Uma conclusão instrumental e filosófica sobre vida, existência e impermanência."]
+]
+}
+
+,
+{
+name:"STATICA",
+year:"2026 • EP",
+cover:"statica.jpg",
+description:"Um projeto experimental do Avenged Sevenfold que explora música eletrônica, sintetizadores futuristas e vocais robóticos, expandindo ainda mais os limites sonoros da banda.",
+songs:[
+["LIGHTS","Uma abertura experimental que introduz a atmosfera futurista e eletrônica do EP."],
+["STATICA","A faixa-título, que combina elementos eletrônicos, sintetizadores e vocais processados."],
+["REJOICE","Uma composição que continua a exploração de sonoridades eletrônicas e atmosferas incomuns."],
+["ASHES","A faixa que encerra o EP, mantendo sua identidade experimental e futurista."]
+]
+}
+
+
+];
+
+const container = document.getElementById("album-list");
+
+albums.forEach((album) => {
+
+  const details = document.createElement("details");
+  details.className = "album-details";
+
+  const summary = document.createElement("summary");
+  summary.className = "album-summary";
+
+  const cover = document.createElement("img");
+  cover.src = album.cover;
+  cover.alt = "Capa de " + album.name;
+  cover.loading = "lazy";
+  cover.onerror = function() {
+    this.style.display = "none";
+  };
+
+  const info = document.createElement("div");
+  info.className = "album-info";
+
+  const title = document.createElement("h3");
+  title.textContent = album.name;
+
+  const year = document.createElement("p");
+  year.textContent = album.year + " • " +
+    album.songs.length + " FAIXAS";
+
+  const arrow = document.createElement("span");
+  arrow.className = "arrow";
+  arrow.textContent = "⌄";
+
+  info.appendChild(title);
+  info.appendChild(year);
+
+  summary.appendChild(cover);
+  summary.appendChild(info);
+  summary.appendChild(arrow);
+
+  details.appendChild(summary);
+
+  const description = document.createElement("p");
+  description.className = "album-description";
+  description.textContent = album.description;
+  details.appendChild(description);
+
+  album.songs.forEach((song, index) => {
+
+    const item = document.createElement("div");
+    item.className = "song";
+
+    const songTitle = document.createElement("h4");
+    songTitle.innerHTML =
+      '<span class="song-number">' +
+      String(index + 1).padStart(2, "0") +
+      '</span>';
+
+    songTitle.appendChild(
+      document.createTextNode(song[0])
+    );
+
+    const explanation = document.createElement("p");
+    explanation.textContent = song[1];
+
+    item.appendChild(songTitle);
+    item.appendChild(explanation);
+
+    details.appendChild(item);
+  });
+
+  container.appendChild(details);
+});
+
+</script>
+
+
+<section id="membros" class="members-section">
+  <h2>THE MEMBERS</h2>
+  <p class="members-subtitle">
+    AVENGED SEVENFOLD — LINEUP 2026
+  </p>
+
+  <div class="members-grid">
+
+    <article class="member-card">
+      <img src="mshadows.jpg" alt="M. Shadows">
+      <div class="member-info">
+        <h3>M. SHADOWS</h3>
+        <p>Matthew Sanders</p>
+        <span>VOCALS</span>
+        <details>
+          <summary>CONHECER</summary>
+          <p>Vocalista principal e um dos fundadores da banda. Sua voz é uma das marcas mais reconhecíveis do A7X.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="member-card">
+      <img src="synyster.jpg" alt="Synyster Gates">
+      <div class="member-info">
+        <h3>SYNYSTER GATES</h3>
+        <p>Brian Haner Jr.</p>
+        <span>LEAD GUITAR</span>
+        <details>
+          <summary>CONHECER</summary>
+          <p>Guitarrista solo conhecido por seus solos, técnicas e composições.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="member-card">
+      <img src="zacky.jpg" alt="Zacky Vengeance">
+      <div class="member-info">
+        <h3>ZACKY VENGEANCE</h3>
+        <p>Zachary Baker</p>
+        <span>RHYTHM GUITAR</span>
+        <details>
+          <summary>CONHECER</summary>
+          <p>Guitarrista base e integrante fundador, responsável por grande parte das bases de guitarra da banda.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="member-card">
+      <img src="johnny.jpg" alt="Johnny Christ">
+      <div class="member-info">
+        <h3>JOHNNY CHRIST</h3>
+        <p>Jonathan Seward</p>
+        <span>BASS</span>
+        <details>
+          <summary>CONHECER</summary>
+          <p>Baixista da banda desde 2003, contribuindo para a identidade rítmica do grupo.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="member-card">
+      <img src="brooks.jpg" alt="Brooks Wackerman">
+      <div class="member-info">
+        <h3>BROOKS WACKERMAN</h3>
+        <p>Brooks Wackerman</p>
+        <span>DRUMS</span>
+        <details>
+          <summary>CONHECER</summary>
+          <p>Baterista que entrou na banda em 2015 e trouxe sua experiência e técnica à formação.</p>
+        </details>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<section id="ex-membros" class="former-section">
+
+  <h2>FORMER MEMBERS</h2>
+  <p class="former-subtitle">
+    THE LEGACY — AVENGED SEVENFOLD
+  </p>
+
+  <div class="members-grid">
+
+    <article class="member-card">
+      <img src="therev.jpg" alt="The Rev">
+      <div class="member-info">
+        <h3>THE REV</h3>
+        <p>James Owen Sullivan</p>
+        <span>DRUMS • VOCALS • PIANO</span>
+        <p>1999 – 2009</p>
+        <details>
+          <summary>CONHECER</summary>
+          <p>Membro fundador e baterista original do Avenged Sevenfold. Também contribuiu com vocais, piano e composição. Sua presença marcou profundamente a história da banda.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="member-card">
+      <img src="arin.jpg" alt="Arin Ilejay">
+      <div class="member-info">
+        <h3>ARIN ILEJAY</h3>
+        <p>Richard Arin Ilejay</p>
+        <span>DRUMS</span>
+        <p>2013 – 2015</p>
+        <details>
+          <summary>CONHECER</summary>
+          <p>Baterista que participou da fase de Hail to the King e integrou oficialmente a banda entre 2013 e 2015.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="member-card">
+      <img src="mattwendt.jpg" alt="Matt Wendt">
+      <div class="member-info">
+        <h3>MATT WENDT</h3>
+        <p>Matt Wendt</p>
+        <span>BASS</span>
+        <p>1999 – 2000</p>
+        <details>
+          <summary>CONHECER</summary>
+          <p>Baixista da formação inicial do Avenged Sevenfold.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="member-card">
+      <img src="justinsane.jpg" alt="Justin Sane">
+      <div class="member-info">
+        <h3>JUSTIN SANE</h3>
+        <p>Justin Meacham</p>
+        <span>BASS • PIANO</span>
+        <p>2000 – 2001</p>
+        <details>
+          <summary>CONHECER</summary>
+          <p>Baixista que integrou a banda durante seus primeiros anos.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="member-card">
+      <img src="dameon.jpg" alt="Dameon Ash">
+      <div class="member-info">
+        <h3>DAMEON ASH</h3>
+        <p>Frank Melcom</p>
+        <span>BASS</span>
+        <p>2001 – 2002</p>
+        <details>
+          <summary>CONHECER</summary>
+          <p>Baixista que fez parte da formação inicial da banda.</p>
+        </details>
+      </div>
+    </article>
+
+  </div>
+</section>
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("menuDropdown");
+
+  menu.style.display =
+    menu.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", function(event) {
+  if (!event.target.closest(".menu-container")) {
+    document.getElementById("menuDropdown").style.display = "none";
+  }
+});
+</script>
+<footer class="site-footer">
+  <p>Site criado e fundado por</p>
+  <h3>Ângelo Matias</h3>
+  <p>© 2026 — Avenged Sevenfold Fan Site</p>
+</footer>
+
 
 </body>
 </html>
