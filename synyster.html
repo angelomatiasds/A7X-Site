@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090810">
+<title>SYNYSTER GATES | A7X</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090810;
+    color: #eeeaf5;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0d0b14;
+    border-bottom: 1px solid #382747;
+}
+
+.logo {
+    color: #c49aff;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 3px;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #8d62b5;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background:
+    linear-gradient(rgba(9,8,16,.5), #090810),
+    url('synyster.jpg') center 30% / cover no-repeat;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 8vw, 75px);
+    letter-spacing: 5px;
+    text-shadow: 0 0 25px #9b63d6;
+}
+
+.hero p {
+    color: #d1b6ef;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.line {
+    width: 90px;
+    height: 3px;
+    background: #a66bdf;
+    margin: 25px auto;
+}
+
+section {
+    padding: 70px 8%;
+}
+
+.dark {
+    background: #100d18;
+}
+
+.title {
+    font-family: 'Cinzel', serif;
+    color: #c49aff;
+    font-size: 28px;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+.intro {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.intro p {
+    color: #c9c3d2;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card, .guitar {
+    background: #171220;
+    border: 1px solid #493157;
+    border-radius: 10px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover, .guitar:hover {
+    transform: translateY(-5px);
+    border-color: #a66bdf;
+}
+
+.card h3, .guitar h3 {
+    color: #c49aff;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 12px;
+}
+
+.card p, .guitar p, .guitar li {
+    color: #c9c3d2;
+    font-size: 13px;
+}
+
+.guitar {
+    margin-bottom: 20px;
+}
+
+.guitar ul {
+    padding-left: 20px;
+    margin-top: 12px;
+}
+
+/* BOTÕES E FOTOS DAS GUITARRAS */
+
+.photo-button {
+    margin-top: 18px;
+    padding: 12px 20px;
+    background: #291936;
+    color: #d9b5ff;
+    border: 1px solid #a66bdf;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+    transition: .3s;
+}
+
+.photo-button:hover {
+    background: #51306b;
+    color: white;
+}
+
+.guitar-photo {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.guitar-photo.show {
+    display: block;
+}
+
+.guitar-photo img {
+    width: 100%;
+    max-width: 550px;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #8954b5;
+    background: #0d0b14;
+}
+
+.photo-caption {
+    color: #a99ab9;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.timeline {
+    border-left: 2px solid #8954b5;
+    padding-left: 25px;
+}
+
+.timeline-item {
+    margin-bottom: 28px;
+}
+
+.timeline-item h3 {
+    color: #c49aff;
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    color: #c9c3d2;
+    font-size: 14px;
+}
+
+.quote {
+    background: #171220;
+    padding: 50px 8%;
+    text-align: center;
+    color: #d7b7f4;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+}
+
+.links a {
+    display: block;
+    color: #c49aff;
+    margin: 12px 0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    background: #07060b;
+    text-align: center;
+    padding: 30px 15px;
+    color: #81798d;
+    font-size: 11px;
+    border-top: 1px solid #30243c;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 13px;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">A7X | SYNYSTER</div>
+    <a class="back" href="index.html">← VOLTAR</a>
+</header>
+
+<main>
+
+<div class="hero">
+    <div>
+        <h1>SYNYSTER GATES</h1>
+        <div class="line"></div>
+        <p>LEAD GUITARIST • AVENGED SEVENFOLD</p>
+    </div>
+</div>
+
+<section>
+    <div class="intro">
+        <h2 class="title">QUEM É SYNYSTER GATES?</h2>
+
+        <p>
+        Synyster Gates é o nome artístico de Brian Elwin Haner Jr.,
+        guitarrista principal do Avenged Sevenfold. É conhecido
+        mundialmente por seus solos elaborados, velocidade,
+        criatividade e identidade musical.
+        </p>
+
+        <p>
+        Nascido em uma família musical, teve contato com diferentes
+        instrumentos e estilos desde cedo. Seu trabalho mistura
+        elementos do heavy metal, rock, jazz e música clássica.
+        </p>
+    </div>
+</section>
+
+<section class="dark">
+    <h2 class="title">INFORMAÇÕES PESSOAIS</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Nome verdadeiro</h3>
+            <p>Brian Elwin Haner Jr.</p>
+        </div>
+
+        <div class="card">
+            <h3>Nome artístico</h3>
+            <p>Synyster Gates.</p>
+        </div>
+
+        <div class="card">
+            <h3>Profissão</h3>
+            <p>Guitarrista e compositor.</p>
+        </div>
+
+        <div class="card">
+            <h3>Banda</h3>
+            <p>Avenged Sevenfold.</p>
+        </div>
+
+        <div class="card">
+            <h3>Instrumento principal</h3>
+            <p>Guitarra elétrica.</p>
+        </div>
+
+        <div class="card">
+            <h3>Projeto educacional</h3>
+            <p>Synner — plataforma de ensino de guitarra.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">TRAJETÓRIA MUSICAL</h2>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3>Infância e família musical</h3>
+            <p>
+            Cresceu em um ambiente musical. Seu pai, Brian Haner Sr.,
+            também é músico e influenciou seu contato com a guitarra.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Estudos musicais</h3>
+            <p>
+            Estudou no Musicians Institute, em Los Angeles,
+            aprofundando seus conhecimentos musicais e técnicos.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2001 — Avenged Sevenfold</h3>
+            <p>
+            Entrou para o Avenged Sevenfold como guitarrista
+            principal, contribuindo para a identidade sonora da banda.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Pinkly Smooth</h3>
+            <p>
+            Participou do projeto Pinkly Smooth ao lado de The Rev,
+            explorando uma sonoridade diferente do metal tradicional.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Synner</h3>
+            <p>
+            Criou uma plataforma de ensino musical para compartilhar
+            conhecimentos de guitarra com outros músicos.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="dark">
+    <h2 class="title">SUAS GUITARRAS</h2>
+
+    <p style="color:#c9c3d2; margin-bottom:25px;">
+    Synyster Gates possui uma linha de guitarras de assinatura
+    desenvolvida com a Schecter. Seus instrumentos são conhecidos
+    pelos formatos marcantes, acabamentos personalizados e recursos
+    voltados ao rock e metal.
+    </p>
+
+    <!-- GUITARRA 1 -->
+    <div class="guitar">
+        <h3>Synyster Custom</h3>
+
+        <p>
+        Um dos modelos mais conhecidos de sua linha de assinatura.
+        Possui visual característico e configuração voltada para
+        performances de rock e metal.
+        </p>
+
+        <ul>
+            <li>Corpo de mogno em versões tradicionais.</li>
+            <li>Escala de ébano.</li>
+            <li>24 trastes jumbo.</li>
+            <li>Ponte Floyd Rose.</li>
+            <li>Captadores de assinatura.</li>
+        </ul>
+
+        <button class="photo-button" onclick="mostrarFoto('foto-custom', this)">
+            VER FOTO DA GUITARRA
+        </button>
+
+        <div class="guitar-photo" id="foto-custom">
+            <img src="synyster-custom.jpg" alt="Guitarra Synyster Custom"
+                 loading="lazy">
+            <p class="photo-caption">Synyster Custom</p>
+        </div>
+    </div>
+
+    <!-- GUITARRA 2 -->
+    <div class="guitar">
+        <h3>Synyster Custom-S</h3>
+
+        <p>
+        Modelo conhecido por incorporar o sistema Sustainiac,
+        que permite prolongar a sustentação das notas.
+        </p>
+
+        <ul>
+            <li>Sistema Sustainiac.</li>
+            <li>Captador Synyster Gates Signature.</li>
+            <li>Ponte Floyd Rose.</li>
+            <li>Visual personalizado.</li>
+        </ul>
+
+        <button class="photo-button" onclick="mostrarFoto('foto-custom-s', this)">
+            VER FOTO DA GUITARRA
+        </button>
+
+        <div class="guitar-photo" id="foto-custom-s">
+            <img src="synyster-custom-s.jpg" alt="Guitarra Synyster Custom-S"
+                 loading="lazy">
+            <p class="photo-caption">Synyster Custom-S</p>
+        </div>
+    </div>
+
+    <!-- GUITARRA 3 -->
+    <div class="guitar">
+        <h3>Synyster Standard</h3>
+
+        <p>
+        Modelo de assinatura com diferentes acabamentos e
+        características conforme a versão.
+        </p>
+
+        <button class="photo-button" onclick="mostrarFoto('foto-standard', this)">
+            VER FOTO DA GUITARRA
+        </button>
+
+        <div class="guitar-photo" id="foto-standard">
+            <img src="synyster-standard.jpg" alt="Guitarra Synyster Standard"
+                 loading="lazy">
+            <p class="photo-caption">Synyster Standard</p>
+        </div>
+    </div>
+
+    <!-- OUTROS INSTRUMENTOS -->
+    <div class="guitar">
+        <h3>Outros instrumentos</h3>
+
+        <p>
+        Ao longo de sua carreira, Synyster também utilizou
+        diferentes guitarras e configurações em gravações,
+        apresentações e projetos musicais.
+        </p>
+    </div>
+
+    <p style="color:#a99ab9; font-size:12px;">
+    Os modelos listados pertencem à sua linha de assinatura.
+    As especificações podem variar de acordo com a versão.
+    </p>
+</section>
+
+<section>
+    <h2 class="title">ESTILO E INFLUÊNCIAS</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Heavy Metal</h3>
+            <p>Riffs pesados, solos técnicos e melodias marcantes.</p>
+        </div>
+
+        <div class="card">
+            <h3>Jazz</h3>
+            <p>Estudo de harmonia, improvisação e diferentes escalas.</p>
+        </div>
+
+        <div class="card">
+            <h3>Gypsy Jazz</h3>
+            <p>Uma das sonoridades que fazem parte de seus interesses musicais.</p>
+        </div>
+
+        <div class="card">
+            <h3>Música clássica</h3>
+            <p>Estudos e referências que ampliam seu vocabulário musical.</p>
+        </div>
+    </div>
+
+    <p style="color:#c9c3d2; margin-top:25px;">
+    Entre as referências musicais associadas ao seu universo
+    estão Dimebag Darrell, Django Reinhardt, Steve Vai,
+    Slash e John Petrucci.
+    </p>
+</section>
+
+<section class="dark">
+    <h2 class="title">O QUE ELE GOSTA DE FAZER?</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Estudar guitarra</h3>
+            <p>
+            Explorar técnicas, escalas, improvisação e novas
+            possibilidades musicais.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Explorar música</h3>
+            <p>
+            Ouvir e estudar diferentes gêneros, incluindo jazz,
+            rock e música clássica.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Surfe</h3>
+            <p>
+            Já comentou publicamente sobre seu interesse pelo
+            surfe em entrevistas.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Ensinar música</h3>
+            <p>
+            Compartilhar técnicas e conhecimentos por meio
+            do projeto Synner.
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="quote">
+    SYNYSTER GATES — UMA DAS IDENTIDADES
+    MAIS MARCANTES DA GUITARRA NO METAL MODERNO.
+</div>
+
+<section>
+    <h2 class="title">FONTES E CONTEÚDOS</h2>
+
+    <div class="links">
+        <a href="https://www.mi.edu/" target="_blank" rel="noopener noreferrer">
+        ↗ Musicians Institute
+        </a>
+
+        <a href="https://www.schecterguitars.com/" target="_blank" rel="noopener noreferrer">
+        ↗ Schecter Guitars
+        </a>
+
+        <a href="https://www.avengedsevenfold.com/" target="_blank" rel="noopener noreferrer">
+        ↗ Avenged Sevenfold
+        </a>
+
+        <a href="https://synner.com/" target="_blank" rel="noopener noreferrer">
+        ↗ Synner — Escola de guitarra
+        </a>
+
+        <a href="https://www.ernieball.com/" target="_blank" rel="noopener noreferrer">
+        ↗ Ernie Ball
+        </a>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>AVENGED SEVENFOLD FAN SITE</p>
+    <p>SYNYSTER GATES — GUITARIST</p>
+    <p style="margin-top:10px;">
+    Página de fã, sem vínculo oficial com a banda.
+    </p>
+</footer>
+
+<script>
+function mostrarFoto(id, botao) {
+    const foto = document.getElementById(id);
+
+    foto.classList.toggle('show');
+
+    if (foto.classList.contains('show')) {
+        botao.textContent = 'ESCONDER FOTO';
+    } else {
+        botao.textContent = 'VER FOTO DA GUITARRA';
+    }
+}
+</script>
+
+</body>
+</html>
