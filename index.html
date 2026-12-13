@@ -319,6 +319,14 @@ footer strong {
   display: block;
 }
 
+.member-card > a {
+  display: block;
+}
+
+.member-card > a img {
+  cursor: pointer;
+}
+
 .member-info {
   padding: 20px;
 }
@@ -356,6 +364,7 @@ footer strong {
   line-height: 1.6;
   font-size: 14px;
 }
+
 .former-section {
   padding: 80px 6%;
   background: linear-gradient(180deg, #100b18, #08070d);
@@ -427,6 +436,7 @@ footer strong {
   background: #43245e;
   color: #d6a5ff;
 }
+
 .site-footer {
   text-align: center;
   padding: 40px 20px;
@@ -446,52 +456,62 @@ footer strong {
 .site-footer p {
   font-size: 13px;
 }
+
 .banner {
-    width: 100%;
-    height: 320px;
-    background-image: url("banner.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    position: relative;
-    overflow: hidden;
+  width: 100%;
+  height: 320px;
+  background-image: url("banner.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .banner::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.40);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.40);
 }
+
 .hero-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
 }
 
 .hero-brand img {
-    width: 200px;
-    max-width: 80%;
-    height: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 0 18px #b66cff);
+  width: 200px;
+  max-width: 80%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #b66cff);
 }
-
 
 .hero-brand h1 {
-    margin: 0;
-    text-align: center;
+  margin: 0;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  color: #eee8f4;
 }
-.
+
+.hero-brand p {
+  color: #d4bce9;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.hero-brand small {
+  letter-spacing: 5px;
+  color: #c18bff;
+}
 </style>
 </head>
-
 
 <body>
 
@@ -509,7 +529,6 @@ footer strong {
   </div>
 </div>
 
-
 <header class="banner">
 </header>
 
@@ -521,9 +540,9 @@ footer strong {
   <a href="#ex-membros">EX-MEMBROS</a>
 </nav>
 
-<div class="hero-brand">
-    <img src="deathbat.png" alt="Logo Avenged Sevenfold">
-    <h1>AVENGED SEVENFOLD</h1>
+<div class="hero-brand" id="inicio">
+  <img src="deathbat.png" alt="Logo Avenged Sevenfold">
+  <h1>AVENGED SEVENFOLD</h1>
   <p>WELCOME TO THE DREAM</p>
   <small>EST. 1999</small>
 </div>
@@ -544,7 +563,6 @@ footer strong {
     mortalidade, existência, religião, tecnologia,
     sociedade e conflitos humanos.
   </p>
-  
 </section>
 
 <div class="highlight">
@@ -613,7 +631,7 @@ songs:[
 ["Eternal Rest","Explora mortalidade, perda e a ideia de descanso após a vida."],
 ["Second Heartbeat","Fala sobre juventude, mudanças e a dificuldade de seguir em frente."],
 ["Radiant Eclipse","Apresenta imagens de escuridão e transformação, com atmosfera apocalíptica."],
-["I Won't See You Tonight, Part 1","Aborda sofrimento emocional, desespero e a importância de reconhecer a dor humana."],
+["I Won't See You Tonight, Part 1","Aborda sofrimento emocional e a importância de reconhecer a dor humana."],
 ["I Won't See You Tonight, Part 2","Apresenta outro lado dessa narrativa, explorando culpa, perda e consequências."],
 ["Clairvoyant Disease","Questiona a percepção da realidade e a capacidade de compreender o destino."],
 ["And All Things Will End","Reflete sobre mortalidade, fim dos ciclos e inevitabilidade das mudanças."]
@@ -736,9 +754,8 @@ songs:[
 ["(D)eath","Apresenta uma reflexão teatral sobre mortalidade, despedida e finitude."],
 ["Life Is But a Dream","Uma conclusão instrumental e filosófica sobre vida, existência e impermanência."]
 ]
-}
+},
 
-,
 {
 name:"STATICA",
 year:"2026 • EP",
@@ -751,7 +768,6 @@ songs:[
 ["ASHES","A faixa que encerra o EP, mantendo sua identidade experimental e futurista."]
 ]
 }
-
 
 ];
 
@@ -830,7 +846,6 @@ albums.forEach((album) => {
 
 </script>
 
-
 <section id="membros" class="members-section">
   <h2>THE MEMBERS</h2>
   <p class="members-subtitle">
@@ -839,8 +854,11 @@ albums.forEach((album) => {
 
   <div class="members-grid">
 
+    <!-- M. SHADOWS: FOTO CLICÁVEL -->
     <article class="member-card">
-      <img src="mshadows.jpg" alt="M. Shadows">
+      <a href="mshadows.html">
+        <img src="mshadows.jpg" alt="M. Shadows">
+      </a>
       <div class="member-info">
         <h3>M. SHADOWS</h3>
         <p>Matthew Sanders</p>
@@ -852,10 +870,11 @@ albums.forEach((album) => {
       </div>
     </article>
 
+    <!-- SYNYSTER GATES: FOTO CLICÁVEL -->
     <article class="member-card">
       <a href="synyster.html">
-    <img src="synyster.jpg" alt="Synyster Gates">
-</a>
+        <img src="synyster.jpg" alt="Synyster Gates">
+      </a>
       <div class="member-info">
         <h3>SYNYSTER GATES</h3>
         <p>Brian Haner Jr.</p>
@@ -908,7 +927,6 @@ albums.forEach((album) => {
 
   </div>
 </section>
-
 
 <section id="ex-membros" class="former-section">
 
@@ -991,6 +1009,7 @@ albums.forEach((album) => {
 
   </div>
 </section>
+
 <script>
 function toggleMenu() {
   const menu = document.getElementById("menuDropdown");
@@ -1005,12 +1024,13 @@ document.addEventListener("click", function(event) {
   }
 });
 </script>
-<footer class="site-footer">
+
+<footer class="site-footer" id="sobre">
   <p>Site criado e fundado por</p>
   <h3>Ângelo Matias</h3>
   <p>© 2026 — Avenged Sevenfold Fan Site</p>
 </footer>
 
-
 </body>
-</html>
+  </html>
+  
