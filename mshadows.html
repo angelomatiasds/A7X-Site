@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090810">
+<title>M. SHADOWS | A7X</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090810;
+    color: #eeeaf5;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0d0b14;
+    border-bottom: 1px solid #382747;
+}
+
+.logo {
+    color: #c49aff;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 3px;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #8d62b5;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background:
+    linear-gradient(rgba(9,8,16,.48), #090810),
+    url('mshadows.jpg') center 25% / cover no-repeat;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 8vw, 75px);
+    letter-spacing: 5px;
+    text-shadow: 0 0 25px #9b63d6;
+}
+
+.hero p {
+    color: #d1b6ef;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.line {
+    width: 90px;
+    height: 3px;
+    background: #a66bdf;
+    margin: 25px auto;
+}
+
+section {
+    padding: 70px 8%;
+}
+
+.dark {
+    background: #100d18;
+}
+
+.title {
+    font-family: 'Cinzel', serif;
+    color: #c49aff;
+    font-size: 28px;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+.intro {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.intro p {
+    color: #c9c3d2;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card, .gear {
+    background: #171220;
+    border: 1px solid #493157;
+    border-radius: 10px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover, .gear:hover {
+    transform: translateY(-5px);
+    border-color: #a66bdf;
+}
+
+.card h3, .gear h3 {
+    color: #c49aff;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 12px;
+}
+
+.card p, .gear p, .gear li {
+    color: #c9c3d2;
+    font-size: 13px;
+}
+
+.gear {
+    margin-bottom: 20px;
+}
+
+.gear ul {
+    padding-left: 20px;
+    margin-top: 12px;
+}
+
+/* FOTOS DOS EQUIPAMENTOS */
+
+.photo-button {
+    margin-top: 18px;
+    padding: 12px 20px;
+    background: #291936;
+    color: #d9b5ff;
+    border: 1px solid #a66bdf;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+    transition: .3s;
+}
+
+.photo-button:hover {
+    background: #51306b;
+    color: white;
+}
+
+.gear-photo {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.gear-photo.show {
+    display: block;
+}
+
+.gear-photo img {
+    width: 100%;
+    max-width: 550px;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #8954b5;
+    background: #0d0b14;
+}
+
+.photo-caption {
+    color: #a99ab9;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.timeline {
+    border-left: 2px solid #8954b5;
+    padding-left: 25px;
+}
+
+.timeline-item {
+    margin-bottom: 28px;
+}
+
+.timeline-item h3 {
+    color: #c49aff;
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    color: #c9c3d2;
+    font-size: 14px;
+}
+
+.quote {
+    background: #171220;
+    padding: 50px 8%;
+    text-align: center;
+    color: #d7b7f4;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+}
+
+.links a {
+    display: block;
+    color: #c49aff;
+    margin: 12px 0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    background: #07060b;
+    text-align: center;
+    padding: 30px 15px;
+    color: #81798d;
+    font-size: 11px;
+    border-top: 1px solid #30243c;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 13px;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">A7X | M. SHADOWS</div>
+    <a class="back" href="index.html">← VOLTAR</a>
+</header>
+
+<main>
+
+<div class="hero">
+    <div>
+        <h1>M. SHADOWS</h1>
+        <div class="line"></div>
+        <p>LEAD VOCALS • AVENGED SEVENFOLD</p>
+    </div>
+</div>
+
+<section>
+    <div class="intro">
+        <h2 class="title">QUEM É M. SHADOWS?</h2>
+
+        <p>
+        M. Shadows é o nome artístico de Matthew Charles Sanders,
+        vocalista principal do Avenged Sevenfold e um dos fundadores
+        da banda, formada em Huntington Beach, Califórnia, em 1999.
+        </p>
+
+        <p>
+        Sua voz é uma das características mais reconhecidas do grupo.
+        Ao longo dos anos, desenvolveu uma identidade vocal que combina
+        agressividade, melodias marcantes, interpretação e diferentes
+        formas de cantar.
+        </p>
+
+        <p>
+        Além de vocalista, participa do processo de composição,
+        criação de conceitos e desenvolvimento artístico da banda.
+        </p>
+    </div>
+</section>
+
+<section class="dark">
+    <h2 class="title">INFORMAÇÕES PESSOAIS</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Nome verdadeiro</h3>
+            <p>Matthew Charles Sanders.</p>
+        </div>
+
+        <div class="card">
+            <h3>Nome artístico</h3>
+            <p>M. Shadows.</p>
+        </div>
+
+        <div class="card">
+            <h3>Profissão</h3>
+            <p>Cantor e compositor.</p>
+        </div>
+
+        <div class="card">
+            <h3>Banda</h3>
+            <p>Avenged Sevenfold.</p>
+        </div>
+
+        <div class="card">
+            <h3>Função</h3>
+            <p>Vocalista principal.</p>
+        </div>
+
+        <div class="card">
+            <h3>Início da carreira</h3>
+            <p>1999, com a formação do Avenged Sevenfold.</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">TRAJETÓRIA MUSICAL</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>1999 — Fundação da banda</h3>
+            <p>
+            Matthew Sanders participou da criação do Avenged Sevenfold
+            junto de seus amigos, incluindo Jimmy "The Rev" Sullivan
+            e Zacky Vengeance.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2001 — Sounding the Seventh Trumpet</h3>
+            <p>
+            Participou do álbum de estreia, marcado por uma sonoridade
+            metalcore e vocais mais agressivos.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2003 — Waking the Fallen</h3>
+            <p>
+            O segundo álbum apresentou uma combinação de vocais
+            melódicos e agressivos, contribuindo para a evolução
+            da identidade vocal da banda.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2005 — City of Evil</h3>
+            <p>
+            Um momento importante de transformação. O álbum apresentou
+            uma abordagem vocal mais melódica e ampliou o alcance
+            musical do grupo.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2010 — Nightmare</h3>
+            <p>
+            Um dos trabalhos mais emocionais da banda, marcado pela
+            homenagem a The Rev e por interpretações vocais intensas.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2016 — The Stage</h3>
+            <p>
+            Participou de um álbum conceitual que aborda tecnologia,
+            inteligência artificial, humanidade e universo.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2023 — Life Is But a Dream...</h3>
+            <p>
+            Um trabalho experimental e filosófico, com novas
+            possibilidades vocais, efeitos eletrônicos e diferentes
+            abordagens de interpretação.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="dark">
+    <h2 class="title">EQUIPAMENTOS VOCAIS</h2>
+
+    <p style="color:#c9c3d2; margin-bottom:25px;">
+    Ao longo da carreira, M. Shadows utilizou diferentes microfones
+    e equipamentos de estúdio e de palco. Os modelos abaixo possuem
+    registros associados a períodos específicos, e não representam
+    necessariamente seu equipamento atual.
+    </p>
+
+    <!-- MICROFONE 1 -->
+
+    <div class="gear">
+        <h3>Audio-Technica AE6100</h3>
+
+        <p>
+        Microfone dinâmico utilizado em apresentações ao vivo.
+        O modelo foi documentado na configuração de palco da banda
+        em registros técnicos publicados em 2008.
+        </p>
+
+        <ul>
+            <li>Tipo: microfone dinâmico.</li>
+            <li>Uso documentado: vocais ao vivo.</li>
+            <li>Captação direcional.</li>
+            <li>Projeto voltado para apresentações em palco.</li>
+        </ul>
+
+        <button class="photo-button"
+        onclick="mostrarFoto('foto-ae6100', this)">
+            VER FOTO DO MICROFONE
+        </button>
+
+        <div class="gear-photo" id="foto-ae6100">
+            <img src="mshadows-ae6100.jpg"
+                 alt="Microfone Audio-Technica AE6100"
+                 loading="lazy">
+            <p class="photo-caption">Audio-Technica AE6100</p>
+        </div>
+    </div>
+
+    <!-- MICROFONE 2 -->
+
+    <div class="gear">
+        <h3>Audio-Technica 4100</h3>
+
+        <p>
+        Em uma entrevista de 2013, Shadows mencionou sua preferência
+        por um microfone Audio-Technica 4100 para apresentações ao vivo,
+        destacando a importância de encontrar um equipamento adequado
+        às características de sua voz.
+        </p>
+
+        <ul>
+            <li>Marca: Audio-Technica.</li>
+            <li>Uso mencionado: vocais ao vivo.</li>
+            <li>Microfone da categoria dinâmica.</li>
+            <li>Preferência mencionada em entrevista de 2013.</li>
+        </ul>
+
+        <button class="photo-button"
+        onclick="mostrarFoto('foto-4100', this)">
+            VER FOTO DO MICROFONE
+        </button>
+
+        <div class="gear-photo" id="foto-4100">
+            <img src="mshadows-4100.jpg"
+                 alt="Microfone Audio-Technica 4100"
+                 loading="lazy">
+            <p class="photo-caption">Audio-Technica 4100</p>
+        </div>
+    </div>
+
+    <!-- MICROFONE 3 -->
+
+    <div class="gear">
+        <h3>Telefunken M 250</h3>
+
+        <p>
+        Shadows mencionou o uso de um Telefunken M 250 antigo
+        durante gravações vocais em uma entrevista de 2013.
+        É um microfone de estúdio associado à captação de voz.
+        </p>
+
+        <ul>
+            <li>Marca: Telefunken.</li>
+            <li>Modelo: M 250.</li>
+            <li>Tipo: condensador valvulado.</li>
+            <li>Uso mencionado: gravações em estúdio.</li>
+        </ul>
+
+        <button class="photo-button"
+        onclick="mostrarFoto('foto-telefunken', this)">
+            VER FOTO DO MICROFONE
+        </button>
+
+        <div class="gear-photo" id="foto-telefunken">
+            <img src="mshadows-telefunken.jpg"
+                 alt="Microfone Telefunken M 250"
+                 loading="lazy">
+            <p class="photo-caption">Telefunken M 250</p>
+        </div>
+    </div>
+
+    <!-- MICROFONE 4 -->
+
+    <div class="gear">
+        <h3>Blue Bottle</h3>
+
+        <p>
+        Em entrevista, Shadows também comentou que utilizou
+        microfones da linha Bottle, da Blue Microphones,
+        em gravações de álbuns anteriores.
+        </p>
+
+        <ul>
+            <li>Fabricante: Blue Microphones.</li>
+            <li>Linha: Bottle.</li>
+            <li>Uso mencionado: gravações vocais.</li>
+            <li>Equipamento de estúdio.</li>
+        </ul>
+
+        <button class="photo-button"
+        onclick="mostrarFoto('foto-blue', this)">
+            VER FOTO DO MICROFONE
+        </button>
+
+        <div class="gear-photo" id="foto-blue">
+            <img src="mshadows-blue.jpg"
+                 alt="Microfone Blue Bottle"
+                 loading="lazy">
+            <p class="photo-caption">Blue Bottle</p>
+        </div>
+    </div>
+
+    <p style="color:#a99ab9; font-size:12px;">
+    Observação: os equipamentos apresentados são referências
+    históricas documentadas. Modelos e configurações podem mudar
+    entre gravações, turnês e apresentações.
+    </p>
+
+</section>
+
+<section>
+    <h2 class="title">ESTILO VOCAL</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Vocais melódicos</h3>
+            <p>
+            Uma característica importante de sua interpretação,
+            especialmente nas músicas mais melódicas da banda.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Vocais agressivos</h3>
+            <p>
+            Presença de interpretações mais intensas, especialmente
+            nos primeiros trabalhos do Avenged Sevenfold.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Alcance e interpretação</h3>
+            <p>
+            Sua abordagem vocal combina diferentes intensidades,
+            melodias e formas de expressão.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Experimentação</h3>
+            <p>
+            Nos trabalhos mais recentes, explora efeitos,
+            processamento vocal e novas possibilidades sonoras.
+            </p>
+        </div>
+
+    </div>
+
+    <p style="color:#c9c3d2; margin-top:25px;">
+    Em entrevistas, Shadows já comentou sobre sua evolução como
+    cantor e sobre a importância de desenvolver técnica e
+    experiência ao longo das apresentações.
+    </p>
+</section>
+
+<section class="dark">
+    <h2 class="title">PARTICIPAÇÕES E COMPOSIÇÃO</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Composição</h3>
+            <p>
+            Participa do desenvolvimento de letras, conceitos
+            e composições do Avenged Sevenfold.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Produção musical</h3>
+            <p>
+            Envolve-se nas decisões criativas e no desenvolvimento
+            da identidade sonora dos álbuns.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Colaborações</h3>
+            <p>
+            Ao longo da carreira, participou de projetos e
+            colaborações com outros artistas.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Conceitos visuais</h3>
+            <p>
+            Participa da construção de conceitos artísticos
+            que acompanham os projetos da banda.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">CURIOSIDADES</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Não queria ser cantor</h3>
+            <p>
+            Em entrevista ao Loudwire, contou que inicialmente
+            não pretendia assumir a função de vocalista.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Fundador</h3>
+            <p>
+            É um dos integrantes que ajudaram a formar
+            o Avenged Sevenfold em 1999.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Identidade artística</h3>
+            <p>
+            O nome M. Shadows tornou-se uma das identidades
+            mais reconhecidas da história da banda.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Evolução musical</h3>
+            <p>
+            Sua interpretação vocal acompanhou as mudanças
+            de estilo do Avenged Sevenfold ao longo dos anos.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<div class="quote">
+    M. SHADOWS — A VOZ QUE ACOMPANHA
+    A HISTÓRIA DO AVENGED SEVENFOLD.
+</div>
+
+<section>
+    <h2 class="title">FONTES E CONTEÚDOS</h2>
+
+    <div class="links">
+
+        <a href="https://www.avengedsevenfold.com/"
+           target="_blank" rel="noopener noreferrer">
+           ↗ Avenged Sevenfold — Site oficial
+        </a>
+
+        <a href="https://www.loudersound.com/features/m-shadows-avenged-sevenfold-interview"
+           target="_blank" rel="noopener noreferrer">
+           ↗ Metal Hammer — Entrevista com M. Shadows
+        </a>
+
+        <a href="https://loudwire.com/avenged-sevenfold-m-shadows-wikipedia-fact-or-fiction/"
+           target="_blank" rel="noopener noreferrer">
+           ↗ Loudwire — M. Shadows: Fact or Fiction?
+        </a>
+
+        <a href="https://blabbermouth.net/news/avenged-sevenfolds-m-shadows-discusses-his-evolution-as-a-singer"
+           target="_blank" rel="noopener noreferrer">
+           ↗ Entrevista sobre sua evolução vocal
+        </a>
+
+        <a href="https://www.audiotechnica.com/"
+           target="_blank" rel="noopener noreferrer">
+           ↗ Audio-Technica
+        </a>
+
+        <a href="https://www.telefunken-elektroakustik.com/"
+           target="_blank" rel="noopener noreferrer">
+           ↗ Telefunken Elektroakustik
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>AVENGED SEVENFOLD FAN SITE</p>
+    <p>M. SHADOWS — LEAD VOCALS</p>
+    <p style="margin-top:10px;">
+    Página de fã, sem vínculo oficial com a banda.
+    </p>
+</footer>
+
+<script>
+function mostrarFoto(id, botao) {
+    const foto = document.getElementById(id);
+
+    foto.classList.toggle('show');
+
+    if (foto.classList.contains('show')) {
+        botao.textContent = 'ESCONDER FOTO';
+    } else {
+        botao.textContent = 'VER FOTO DO MICROFONE';
+    }
+}
+</script>
+
+</body>
+</html>
