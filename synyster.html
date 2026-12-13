@@ -237,6 +237,108 @@ section {
     text-decoration: underline;
 }
 
+/* SEÇÃO SYNNER */
+
+.synner-section {
+    padding: 80px 7%;
+    background:
+    radial-gradient(ellipse at center, #352044, #090810 75%);
+    border-top: 1px solid #75469a;
+    border-bottom: 1px solid #75469a;
+    text-align: center;
+}
+
+.synner-content {
+    max-width: 950px;
+    margin: auto;
+}
+
+.synner-label {
+    color: #c58aff;
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.synner-section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(42px, 9vw, 75px);
+    color: #e1c4ff;
+    letter-spacing: 8px;
+    margin: 15px 0;
+    text-shadow: 0 0 25px #a45bdc;
+}
+
+.synner-section h3 {
+    color: #c58aff;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.synner-section p {
+    color: #c4b9d0;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.synner-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin: 45px 0;
+}
+
+.synner-feature {
+    padding: 25px 15px;
+    background: #171020;
+    border: 1px solid #56366d;
+    border-radius: 10px;
+}
+
+.synner-feature span {
+    color: #bd70ff;
+    font-size: 25px;
+    font-family: 'Cinzel', serif;
+}
+
+.synner-feature h4 {
+    color: #e1c4ff;
+    margin: 12px 0;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.synner-feature p {
+    font-size: 12px;
+    margin: 0;
+}
+
+.synner-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 30px;
+    background: linear-gradient(120deg, #75469a, #a45bdc);
+    border: 1px solid #d1a5ff;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.synner-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #a45bdc88;
+}
+
+.synner-button span {
+    font-size: 18px;
+}
+
 footer {
     background: #07060b;
     text-align: center;
@@ -283,6 +385,8 @@ footer {
     </div>
 </div>
 
+<!-- QUEM É SYNYSTER GATES -->
+
 <section>
     <div class="intro">
         <h2 class="title">QUEM É SYNYSTER GATES?</h2>
@@ -301,6 +405,8 @@ footer {
         </p>
     </div>
 </section>
+
+<!-- INFORMAÇÕES PESSOAIS -->
 
 <section class="dark">
     <h2 class="title">INFORMAÇÕES PESSOAIS</h2>
@@ -337,6 +443,8 @@ footer {
         </div>
     </div>
 </section>
+
+<!-- TRAJETÓRIA MUSICAL -->
 
 <section>
     <h2 class="title">TRAJETÓRIA MUSICAL</h2>
@@ -384,6 +492,8 @@ footer {
     </div>
 </section>
 
+<!-- GUITARRAS -->
+
 <section class="dark">
     <h2 class="title">SUAS GUITARRAS</h2>
 
@@ -394,7 +504,6 @@ footer {
     voltados ao rock e metal.
     </p>
 
-    <!-- GUITARRA 1 -->
     <div class="guitar">
         <h3>Synyster Custom</h3>
 
@@ -417,13 +526,11 @@ footer {
         </button>
 
         <div class="guitar-photo" id="foto-custom">
-            <img src="synyster-custom.jpg" alt="Guitarra Synyster Custom"
-                 loading="lazy">
+            <img src="synyster-custom.jpg" alt="Guitarra Synyster Custom" loading="lazy">
             <p class="photo-caption">Synyster Custom</p>
         </div>
     </div>
 
-    <!-- GUITARRA 2 -->
     <div class="guitar">
         <h3>Synyster Custom-S</h3>
 
@@ -444,13 +551,11 @@ footer {
         </button>
 
         <div class="guitar-photo" id="foto-custom-s">
-            <img src="synyster-custom-s.jpg" alt="Guitarra Synyster Custom-S"
-                 loading="lazy">
+            <img src="synyster-custom-s.jpg" alt="Guitarra Synyster Custom-S" loading="lazy">
             <p class="photo-caption">Synyster Custom-S</p>
         </div>
     </div>
 
-    <!-- GUITARRA 3 -->
     <div class="guitar">
         <h3>Synyster Standard</h3>
 
@@ -464,13 +569,11 @@ footer {
         </button>
 
         <div class="guitar-photo" id="foto-standard">
-            <img src="synyster-standard.jpg" alt="Guitarra Synyster Standard"
-                 loading="lazy">
+            <img src="synyster-standard.jpg" alt="Guitarra Synyster Standard" loading="lazy">
             <p class="photo-caption">Synyster Standard</p>
         </div>
     </div>
 
-    <!-- OUTROS INSTRUMENTOS -->
     <div class="guitar">
         <h3>Outros instrumentos</h3>
 
@@ -486,6 +589,8 @@ footer {
     As especificações podem variar de acordo com a versão.
     </p>
 </section>
+
+<!-- ESTILO E INFLUÊNCIAS -->
 
 <section>
     <h2 class="title">ESTILO E INFLUÊNCIAS</h2>
@@ -518,6 +623,8 @@ footer {
     Slash e John Petrucci.
     </p>
 </section>
+
+<!-- O QUE ELE GOSTA DE FAZER -->
 
 <section class="dark">
     <h2 class="title">O QUE ELE GOSTA DE FAZER?</h2>
@@ -557,10 +664,14 @@ footer {
     </div>
 </section>
 
+<!-- FRASE DE DESTAQUE -->
+
 <div class="quote">
     SYNYSTER GATES — UMA DAS IDENTIDADES
     MAIS MARCANTES DA GUITARRA NO METAL MODERNO.
 </div>
+
+<!-- FONTES E CONTEÚDOS -->
 
 <section>
     <h2 class="title">FONTES E CONTEÚDOS</h2>
@@ -588,6 +699,75 @@ footer {
     </div>
 </section>
 
+<!-- SYNNER: AGORA NO FINAL DA PÁGINA -->
+
+<section class="synner-section" id="synner">
+
+    <div class="synner-content">
+
+        <span class="synner-label">LEARN • PLAY • CREATE</span>
+
+        <h2>SYNNER</h2>
+
+        <h3>THE GUITAR LEARNING COMMUNITY</h3>
+
+        <p>
+        Criada por Synyster Gates, guitarrista do
+        Avenged Sevenfold, em parceria com seu pai,
+        Brian Haner Sr., conhecido como Papa Gates,
+        a Synner é uma plataforma dedicada ao
+        aprendizado e à evolução musical.
+        </p>
+
+        <p>
+        A plataforma reúne aulas de guitarra,
+        exercícios, técnicas, conteúdos interativos
+        e uma comunidade onde músicos podem
+        compartilhar experiências e conhecimentos.
+        </p>
+
+        <p>
+        Desde os fundamentos da guitarra até
+        técnicas mais avançadas, a proposta é
+        incentivar guitarristas de diferentes níveis
+        a desenvolverem sua própria identidade musical.
+        </p>
+
+        <div class="synner-features">
+
+            <div class="synner-feature">
+                <span>01</span>
+                <h4>GUITAR LESSONS</h4>
+                <p>Aulas e conteúdos para aprender guitarra.</p>
+            </div>
+
+            <div class="synner-feature">
+                <span>02</span>
+                <h4>TECHNIQUES</h4>
+                <p>Estudos de técnicas, escalas e composição.</p>
+            </div>
+
+            <div class="synner-feature">
+                <span>03</span>
+                <h4>COMMUNITY</h4>
+                <p>Uma comunidade para compartilhar experiências musicais.</p>
+            </div>
+
+        </div>
+
+        <a
+        href="https://synner.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="synner-button">
+            VISITAR SYNNER
+            <span>↗</span>
+        </a>
+
+    </div>
+
+</section>
+
 </main>
 
 <footer>
@@ -613,4 +793,5 @@ function mostrarFoto(id, botao) {
 </script>
 
 </body>
-</html>
+    </html>
+    
