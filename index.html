@@ -243,8 +243,6 @@ section {
   margin-right: 6px;
 }
 
-/* BOTÃO SPOTIFY */
-
 .spotify-button {
   display: block;
   width: fit-content;
@@ -600,7 +598,7 @@ footer strong {
 <section id="discografia">
   <h2 class="section-title">DISCOGRAFIA</h2>
   <p class="intro">
-    Nove projetos. Diferentes épocas.
+    Dez projetos. Diferentes épocas.
     Uma história musical extraordinária.
     Selecione um álbum para explorar suas faixas
     e interpretações.
@@ -698,6 +696,31 @@ songs:[
 ["Lost","Explora a perda de referências e a dificuldade de encontrar identidade."],
 ["A Little Piece of Heaven","Uma narrativa de humor macabro que mistura obsessão, ciúme e terror."],
 ["Dear God","Uma canção sobre distância, saudade e vontade de proteger alguém amado."]
+]
+},
+
+{
+name:"Diamonds in the Rough",
+year:"2008 • REEDIÇÃO EXPANDIDA 2020",
+cover:"diamonds.jpg",
+description:"Uma coletânea especial que reúne lados B, raridades, covers e versões alternativas de diferentes fases da banda. A edição expandida de 2020 apresenta 16 faixas.",
+songs:[
+["Demons","Uma faixa intensa sobre conflitos internos e aspectos sombrios da experiência humana."],
+["Girl I Know","Uma composição sobre atração, relacionamentos e escolhas."],
+["Crossroads","Explora conflitos pessoais e questionamentos sobre decisões."],
+["Flash of the Blade","Versão de uma música originalmente gravada pelo Iron Maiden."],
+["Until the End","Uma reflexão sobre lealdade, amizade e permanência."],
+["Tension","Explora conflitos e tensões nas relações humanas."],
+["Walk","Versão de uma música originalmente gravada pelo Pantera."],
+["The Fight","Aborda conflitos, resistência e enfrentamento."],
+["Dancing Dead","Uma composição de atmosfera sombria e teatral."],
+["Almost Easy (Chris Lord-Alge Mix)","Uma versão alternativa de Almost Easy."],
+["Afterlife (Alternate Version)","Uma versão alternativa de Afterlife."],
+["St. James","Uma homenagem a James Owen Sullivan, o The Rev."],
+["Set Me Free","Uma faixa gravada durante as sessões de Hail to the King."],
+["4:00 AM","Uma faixa que integra a edição expandida da coletânea."],
+["Lost It All","Uma composição originalmente associada à época de Nightmare."],
+["Paranoid","Versão de uma música originalmente gravada pelo Black Sabbath."]
 ]
 },
 
@@ -810,6 +833,9 @@ const spotifyLinks = {
   "Avenged Sevenfold":
     "https://open.spotify.com/album/4c7feTGejaAYDyEJuhL0BR",
 
+  "Diamonds in the Rough":
+    "https://open.spotify.com/album/6VcCunBnnw4BVkCit5rk7d",
+
   "Nightmare":
     "https://open.spotify.com/album/7vfuTRXIAYJz5Uc8SddnTr",
 
@@ -898,8 +924,6 @@ albums.forEach((album) => {
 
     details.appendChild(item);
   });
-
-  /* CRIA O BOTÃO DO SPOTIFY */
 
   const spotifyButton = document.createElement("a");
 
